@@ -5,8 +5,8 @@
 export const TECHNOLOGIES = {
   angular: { label: 'Angular' },
   typescript: { label: 'TypeScript' },
-  tailwind: { label: 'Tailwind CSS' },
   threejs: { label: 'Three.js' },
+  tailwind: { label: 'Tailwind CSS' },
   java: { label: 'Java' },
   'spring-boot': { label: 'Spring Boot' },
   postgresql: { label: 'PostgreSQL' },

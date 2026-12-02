@@ -19,6 +19,13 @@ export interface ResumeConfig {
   downloadName: string;
 }
 
+/** One layer of the main stack (e.g. Angular / Spring Boot / PostgreSQL). */
+export interface CoreTech {
+  layer: string;
+  name: string;
+  language: string;
+}
+
 export interface Profile {
   fullName: string;
   brand: string;
@@ -29,6 +36,8 @@ export interface Profile {
   /** Hero description; terms listed in `introHighlights` are emphasized when rendered. */
   intro: string;
   introHighlights: string[];
+  /** Main stack, one entry per layer; drawn as the hubs of the hero 3D network. */
+  coreStack: CoreTech[];
   aboutTitle: string;
   bio: string[];
   facts: ProfileFact[];

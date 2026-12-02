@@ -10,8 +10,8 @@ Tecnologias, versões e ferramentas do projeto (100% frontend em Angular, sem se
 | **Prerender (build)** | `@angular/ssr` + `@angular/platform-server` | 22.3 | Gera o HTML de `/` e de cada `/projetos/:slug` publicado no `ng build` (`outputMode: "static"`); não roda em produção |
 | **Linguagem** | TypeScript | 6.0 | Tipagem estrita (`strict: true`) |
 | **Estilização** | Tailwind CSS | 4.x (`@tailwindcss/postcss`) | Design system utilitário com abordagem Mobile-First |
-| **3D** | Three.js (`three`) | 0.187 | Visualização 3D opcional da demonstração de arquitetura, carregada sob demanda via `import()` (chunk lazy, fora do bundle inicial) |
-| **Testes** | Vitest (via `@angular/build:unit-test`) + jsdom | 5.x | Testes unitários da simulação de arquitetura e da publicação de projetos |
+| **3D** | Three.js (`three`) | 0.187 | Rede da stack principal no hero, carregada sob demanda via `import()` (chunk lazy, fora do bundle inicial) |
+| **Testes** | Vitest (via `@angular/build:unit-test`) + jsdom | 5.x | Testes unitários da publicação e do filtro de projetos |
 | **Runtime local** | Node.js / npm | Node 24.15+ ou 26 / npm 11+ | Angular CLI, build e script de pós-build |
 | **Dados** | Módulos TypeScript | Local (`core/data/`) | Conteúdo tipado, sem dependência de servidor externo |
 

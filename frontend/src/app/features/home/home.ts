@@ -37,7 +37,7 @@ import { TechnologiesSectionComponent } from './sections/technologies';
 
       <app-navbar [brand]="profile().brand" [brandSuffix]="profile().brandSuffix" [resume]="profile().resume" />
 
-      <!-- Ordem: apresentação + arquitetura → projetos → experiência → sobre e formação → tecnologias → contato -->
+      <!-- Ordem: apresentação + stack → projetos → experiência → sobre e formação → tecnologias → contato -->
       <main id="conteudo" class="mx-auto max-w-6xl px-5 sm:px-8">
         <app-hero-section />
         <app-projects-section />

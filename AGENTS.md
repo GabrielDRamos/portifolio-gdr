@@ -14,7 +14,7 @@ Portfólio pessoal desenvolvido 100% em **Angular 22+** (TypeScript estrito, Sta
 
 Portfólio de **Desenvolvedor Fullstack** (Angular · Spring Boot · React Native · PostgreSQL). Página inicial nesta ordem:
 
-- Início (hero com cargo, especialidade, CTAs de projetos e currículo, e a demonstração interativa de arquitetura)
+- Início (hero com cargo, especialidade, CTAs de projetos e currículo, e a rede 3D com a stack principal)
 - Projetos (cards com filtro por tecnologia principal; cada projeto publicado tem página própria em `/projetos/:slug`)
 - Experiência profissional (cartões com conquistas e stack)
 - Sobre (bio, fatos rápidos)

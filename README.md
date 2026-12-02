@@ -2,7 +2,7 @@
 
 # portifolio-gdr
 
-Portfólio pessoal desenvolvido 100% em **Angular 22+** (TypeScript + Tailwind CSS v4, Node.js 26+) com foco em **Mobile-First**. A página inicial e cada projeto publicado são pré-renderizados no build; a demonstração de arquitetura usa Three.js sob demanda.
+Portfólio pessoal desenvolvido 100% em **Angular 22+** (TypeScript + Tailwind CSS v4, Node.js 26+) com foco em **Mobile-First**. A página inicial e cada projeto publicado são pré-renderizados no build; a rede 3D da stack no início usa Three.js sob demanda.
 
 ## Como Rodar Localmente
 

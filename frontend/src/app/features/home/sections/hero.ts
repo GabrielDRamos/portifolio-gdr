@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { RouterLink } from '@angular/router';
 import { PortfolioService } from '../../../core/services/portfolio.service';
 import { SocialIconComponent } from '../../../shared/components/social-icon/social-icon';
-import { ArchitectureDemoComponent } from '../../architecture-demo/architecture-demo';
+import { StackNetworkComponent } from '../../../shared/components/stack-network/stack-network';
 
 interface IntroSegment {
   text: string;
@@ -10,21 +10,20 @@ interface IntroSegment {
 }
 
 /**
- * Presentation + interactive architecture demo. Title, description and actions are plain HTML and
- * never wait for the 3D scene. Desktop: two columns. Mobile: text, actions and the demo stacked in
- * separate areas (the scene is never behind the text).
+ * Presentation + 3D network of the main stack (`coreStack`). Desktop: two columns. Mobile: text and
+ * actions first, the network below.
  */
 @Component({
   selector: 'app-hero-section',
-  imports: [RouterLink, SocialIconComponent, ArchitectureDemoComponent],
+  imports: [RouterLink, SocialIconComponent, StackNetworkComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section
       id="inicio"
       aria-labelledby="hero-title"
-      class="grid items-start gap-12 pt-12 pb-16 sm:pt-16 md:pb-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-14 lg:pt-20"
+      class="relative isolate grid items-center gap-8 pt-12 pb-16 sm:pt-16 md:pb-24 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-14 lg:pt-24"
     >
-      <div class="min-w-0 lg:sticky lg:top-28 lg:pt-6">
+      <div class="min-w-0">
         <p class="hero-enter font-mono text-sm text-accent">Olá, eu sou {{ profile().fullName }}.</p>
 
         <h1
@@ -96,15 +95,31 @@ interface IntroSegment {
         </ul>
       </div>
 
-      <!-- Destino de /#arquitetura (link de exemplo do projeto Portfólio). -->
-      <div id="arquitetura" tabindex="-1" class="hero-enter min-w-0" style="--enter-delay: 160ms">
-        <app-architecture-demo />
+      <!--
+        Espaço da rede 3D da stack: a esfera é dimensionada para caber aqui (à direita no desktop,
+        abaixo dos botões no celular). Decorativa; a mesma informação está na lista sr-only abaixo.
+      -->
+      <div #networkSlot aria-hidden="true" class="pointer-events-none h-96 min-w-0 sm:h-[30rem] lg:h-[36rem]"></div>
+      <ul class="sr-only" aria-label="Stack principal">
+        @for (tech of profile().coreStack; track tech.name) {
+          <li>{{ tech.name }} ({{ tech.language }}), {{ tech.layer }}</li>
+        }
+      </ul>
+
+      <!-- Canvas em largura total (full-bleed) atrás do conteúdo, para os rótulos nunca serem cortados. -->
+      <div class="pointer-events-none absolute inset-y-0 left-1/2 -z-10 w-dvw -translate-x-1/2">
+        @defer (on idle) {
+          <app-stack-network [primary]="networkLabels()" [focus]="networkSlot" />
+        }
       </div>
     </section>
   `,
 })
 export class HeroSectionComponent {
   protected readonly profile = inject(PortfolioService).profile;
+
+  /** Hubs of the 3D network: only the main stack. */
+  protected readonly networkLabels = computed(() => this.profile().coreStack.map((tech) => tech.name));
 
   /** Splits the intro so the main technologies can be emphasized. */
   protected readonly introSegments = computed<IntroSegment[]>(() => {

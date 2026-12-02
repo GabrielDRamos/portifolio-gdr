@@ -71,32 +71,18 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     featured: true,
     order: 2,
     summary:
-      'Este site: SPA em Angular com Standalone Components, Signals e Tailwind CSS, com uma demonstração interativa de arquitetura em Three.js.',
+      'Este site: SPA em Angular com Standalone Components, Signals e Tailwind CSS, com páginas pré-renderizadas no build e uma rede 3D da stack em Three.js.',
     technologies: ['angular', 'typescript', 'tailwind', 'threejs'],
     primaryTechnologies: ['angular'],
     media: [
       illustrativePreview(
         'portfolio',
-        'Ilustração de uma janela de navegador com o portfólio: título à esquerda e diagrama de arquitetura à direita.',
+        'Ilustração de uma janela de navegador com o portfólio: título à esquerda e a stack principal à direita.',
       ),
-      // Gravação da demonstração de arquitetura deste site (fluxo conceitual, sem backend real).
-      {
-        id: 'architecture-example-video',
-        kind: 'video',
-        origin: 'illustrative',
-        src: '/assets/project-examples/architecture-demo.webm',
-        poster: '/assets/project-examples/architecture-demo-poster.webp',
-        title: 'Vídeo de exemplo da arquitetura interativa',
-        caption: 'Vídeo de exemplo — demonstração conceitual de arquitetura.',
-        transcript:
-          'A interface solicita um relatório. A API registra a solicitação, publica a tarefa e responde que ela foi aceita. O worker processa a tarefa e atualiza o estado. Uma nova consulta informa que o relatório está pronto.',
-        mimeType: 'video/webm',
-      },
     ],
     links: [
       { kind: 'repository', label: 'Código', href: 'https://github.com/GabrielDRamos/portifolio-gdr' },
       { kind: 'live', label: 'Ver online', href: 'https://portifolio-gdr.vercel.app' },
-      { kind: 'example', label: 'Ver demonstração de exemplo', href: '/#arquitetura' },
     ],
     caseStudy: {
       problem:
@@ -105,7 +91,6 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
         'Conteúdo em dados TypeScript tipados, separado dos componentes. Cada projeto publicado ganha card, filtro e página de detalhes a partir desses dados.',
       decisions: [
         'Three.js carregado sob demanda (import dinâmico), fora do bundle inicial.',
-        'Demonstração de arquitetura com conteúdo equivalente em HTML, controles por teclado e avanço por etapas quando o movimento reduzido está ativo.',
         'Animações de interface em CSS, respeitando prefers-reduced-motion.',
         'Início e páginas de projeto pré-renderizados no build, com metadados de compartilhamento e sitemap gerados a partir dos projetos publicados.',
       ],

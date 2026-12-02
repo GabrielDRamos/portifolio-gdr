@@ -97,7 +97,7 @@ Guarde os arquivos de cada projeto em `public/assets/projects/<slug>/`.
 ```ts
 { kind: 'repository', label: 'Código', href: 'https://github.com/<usuario>/<repositorio>' }
 { kind: 'live', label: 'Ver online', href: 'https://<endereco-publicado>' }
-{ kind: 'example', label: 'Ver demonstração de exemplo', href: '/#arquitetura' }
+{ kind: 'example', label: 'Ver exemplo', href: '/projetos/<slug>#<ancora>' }
 ```
 
 - `repository` e `live`: endereços externos reais, abertos em nova aba. Sem destino, não crie o link (nunca `href="#"`).
@@ -122,7 +122,7 @@ resume: {
 
 Dentro de `frontend/`:
 
-1. `npm test`: testes de publicação de projetos e da simulação de arquitetura.
+1. `npm test`: testes de publicação e filtro de projetos.
 2. `npm run build`: o log deve mostrar `Prerendered N static routes` (início + um por projeto publicado) e `sitemap.xml (N URLs)`.
 3. Confira `dist/frontend/browser/projetos/` (uma pasta por projeto publicado, nenhuma de rascunho) e `dist/frontend/browser/sitemap.xml`.
 4. `npm start`, abra `/projetos/<slug>` e use o filtro da seção Projetos.

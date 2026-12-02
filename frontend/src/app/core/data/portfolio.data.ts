@@ -9,6 +9,12 @@ export const PORTFOLIO_PROFILE: Profile = {
   intro:
     'Desenvolvo aplicações web com Angular e APIs com Java e Spring Boot. Tenho experiência em sistemas corporativos para saúde e setor público, da regra de negócio à interface.',
   introHighlights: ['Angular', 'Java', 'Spring Boot'],
+  coreStack: [
+    { layer: 'front-end web', name: 'Angular', language: 'TypeScript' },
+    { layer: 'back-end & APIs', name: 'Spring Boot', language: 'Java' },
+    { layer: 'mobile', name: 'React Native', language: 'TypeScript' },
+    { layer: 'banco de dados', name: 'PostgreSQL', language: 'SQL' },
+  ],
   aboutTitle: 'Do banco de dados à tela do celular.',
   bio: [
     'Sou desenvolvedor fullstack e trabalho remotamente na Basis Tecnologia da Informação, em sistemas do setor público. Antes, na Unimed JP, atuei em soluções de saúde para beneficiários e colaboradores — do aplicativo mobile em React Native e Flutter ao back-end em Spring Boot e PL/SQL —, da análise de requisitos à implementação.',
