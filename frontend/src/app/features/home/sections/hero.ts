@@ -19,16 +19,26 @@ interface IntroSegment {
       aria-labelledby="hero-title"
       class="relative isolate flex flex-col pt-14 pb-16 sm:pt-20 md:pb-24 lg:min-h-[38rem] lg:justify-center lg:pt-28"
     >
-      <!-- Rede 3D da stack (Three.js), decorativa e carregada sob demanda -->
+      <!-- Espaço reservado à direita do texto (desktop): a esfera 3D é dimensionada para caber aqui. -->
+      <div #networkSlot aria-hidden="true" class="pointer-events-none absolute inset-y-6 right-0 left-[38rem] hidden lg:block"></div>
+
+      <!--
+        Rede 3D da stack (Three.js), decorativa e carregada sob demanda. O canvas ocupa a largura toda
+        da janela (full-bleed) para que nada seja cortado na borda do container.
+      -->
       <div
-        class="pointer-events-none absolute -inset-x-5 top-0 -z-10 h-[34rem] opacity-50 [mask-image:radial-gradient(ellipse_at_50%_38%,black_20%,transparent_68%)] sm:-inset-x-8 lg:inset-y-0 lg:h-auto lg:opacity-100 lg:[mask-image:radial-gradient(ellipse_50%_75%_at_77%_50%,black_50%,transparent_100%)]"
+        class="pointer-events-none absolute top-0 left-1/2 -z-10 h-[34rem] w-dvw -translate-x-1/2 opacity-50 [mask-image:radial-gradient(ellipse_at_50%_38%,black_20%,transparent_68%)] lg:inset-y-0 lg:h-auto lg:opacity-100 lg:[mask-image:none]"
       >
         @defer (on idle) {
-          <app-stack-network [primary]="networkLabels()" [secondary]="profile().supportingStack" />
+          <app-stack-network
+            [primary]="networkLabels()"
+            [secondary]="profile().supportingStack"
+            [focus]="networkSlot"
+          />
         }
       </div>
 
-      <div class="min-w-0 lg:max-w-2xl">
+      <div class="min-w-0 lg:max-w-[36rem]">
         <p
           appReveal
           class="mb-6 inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5 text-[13px] text-ink-soft"

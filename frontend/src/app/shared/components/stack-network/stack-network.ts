@@ -10,7 +10,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import type { StackNetworkPalette, StackNetworkScene } from './stack-network.scene';
+import type { StackNetworkFocus, StackNetworkPalette, StackNetworkScene } from './stack-network.scene';
 
 /** Fallbacks in case the theme variables are not available at runtime. */
 const DEFAULT_PALETTE: StackNetworkPalette = {
@@ -46,6 +46,11 @@ export class StackNetworkComponent {
   readonly primary = input.required<readonly string[]>();
   /** Less-used technologies, drawn as smaller hubs. */
   readonly secondary = input<readonly string[]>([]);
+  /**
+   * Element whose box the sphere must fit inside (e.g. an empty column of the layout). When it is
+   * hidden or absent, the sphere becomes a centered background without labels.
+   */
+  readonly focus = input<HTMLElement | null>(null);
 
   protected readonly ready = signal(false);
 
@@ -119,16 +124,32 @@ export class StackNetworkComponent {
       }
     };
 
-    const resizeObserver = new ResizeObserver(([entry]) => {
-      const { width, height } = entry.contentRect;
-      scene.resize(width, height);
+    // Size the canvas to the host and fit the sphere inside the focus element (if visible).
+    const layout = (): void => {
+      const hostRect = host.getBoundingClientRect();
+      const anchor = this.focus();
+      const anchorRect = anchor?.getBoundingClientRect();
+      const focus: StackNetworkFocus | null =
+        anchorRect && anchorRect.width > 0 && anchorRect.height > 0
+          ? {
+              x: anchorRect.left - hostRect.left,
+              y: anchorRect.top - hostRect.top,
+              width: anchorRect.width,
+              height: anchorRect.height,
+            }
+          : null;
+      scene.resize(hostRect.width, hostRect.height, focus);
       if (!running) {
         scene.render(view.performance.now());
       }
-    });
+    };
+    const resizeObserver = new ResizeObserver(layout);
     resizeObserver.observe(host);
-    const { width, height } = host.getBoundingClientRect();
-    scene.resize(width, height);
+    const anchor = this.focus();
+    if (anchor) {
+      resizeObserver.observe(anchor);
+    }
+    layout();
 
     const intersectionObserver = new IntersectionObserver(([entry]) => {
       onScreen = entry.isIntersecting;

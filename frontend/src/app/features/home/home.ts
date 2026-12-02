@@ -23,7 +23,8 @@ import { TechnologiesSectionComponent } from './sections/technologies';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="min-h-dvh bg-canvas text-ink">
+    <!-- overflow-x-clip: the hero's full-bleed 3D canvas must not cause horizontal scrolling. -->
+    <div class="min-h-dvh overflow-x-clip bg-canvas text-ink">
       <a
         href="#conteudo"
         class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-accent focus:px-4 focus:py-3 focus:text-canvas"

@@ -44,9 +44,18 @@ export interface StackNetworkOptions {
   dense: boolean;
 }
 
+/** Box (in canvas pixels) the sphere must fit inside. */
+export interface StackNetworkFocus {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
 export interface StackNetworkScene {
   render(timeMs: number): void;
-  resize(width: number, height: number): void;
+  /** Without a focus box the sphere becomes a centered background (labels hidden). */
+  resize(width: number, height: number, focus: StackNetworkFocus | null): void;
   /** Pointer position normalized to [-1, 1] on both axes. */
   setPointer(x: number, y: number): void;
   dispose(): void;
@@ -76,6 +85,8 @@ const CAMERA_Z = 4;
 const FOV = 40;
 const NEIGHBORS = 3;
 const MAX_HOPS = 7;
+/** Sphere radius relative to the focus box: leaves room for perspective growth and hub labels. */
+const FIT_RATIO = 0.78;
 
 /** Small deterministic PRNG so the layout is identical on every visit. */
 function seededRandom(seed: number): () => number {
@@ -384,7 +395,7 @@ export function createStackNetworkScene(
       renderer.render(scene, camera);
     },
 
-    resize(width: number, height: number): void {
+    resize(width: number, height: number, focus: StackNetworkFocus | null): void {
       if (width === 0 || height === 0) {
         return;
       }
@@ -394,21 +405,28 @@ export function createStackNetworkScene(
       camera.updateProjectionMatrix();
 
       const visibleHeight = 2 * CAMERA_Z * Math.tan((FOV * Math.PI) / 360);
-      const visibleWidth = visibleHeight * aspect;
-      const wide = aspect >= 1.15;
-      // Wide (desktop): sphere sits to the right of the hero text. Narrow: centered near the top.
-      const diameter = wide
-        ? Math.min(visibleWidth * 0.42, visibleHeight * 0.95)
-        : Math.min(visibleWidth * 0.95, visibleHeight * 0.8);
-      const scale = diameter / 2;
+      const worldPerPixel = visibleHeight / height;
+      const hasFocus = focus !== null && focus.width > 0 && focus.height > 0;
+      let scale: number;
+      if (hasFocus) {
+        // Fit the sphere (plus perspective and labels) inside the focus box, so it is never cropped.
+        scale = (Math.min(focus.width, focus.height) / 2) * worldPerPixel * FIT_RATIO;
+        group.position.set(
+          (focus.x + focus.width / 2 - width / 2) * worldPerPixel,
+          (height / 2 - (focus.y + focus.height / 2)) * worldPerPixel,
+          0,
+        );
+      } else {
+        // No focus box (small screens): decorative background centered near the top.
+        scale = Math.min(visibleHeight * aspect * 0.95, visibleHeight * 0.8) / 2;
+        group.position.set(0, visibleHeight * 0.06, 0);
+      }
       group.scale.setScalar(scale);
-      group.position.set(wide ? visibleWidth * 0.27 : 0, wide ? 0 : visibleHeight * 0.06, 0);
       fog.near = CAMERA_Z - scale * 0.2;
       fog.far = CAMERA_Z + scale * 2.4;
 
-      const showLabels = wide && width >= 900;
       for (const label of labelSprites) {
-        label.visible = showLabels;
+        label.visible = hasFocus;
       }
     },
 
