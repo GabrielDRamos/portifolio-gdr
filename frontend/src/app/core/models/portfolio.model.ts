@@ -6,7 +6,7 @@ export interface SocialLink {
   icon: SocialIcon;
 }
 
-/** One layer of the main stack shown in the hero card (e.g. Angular / Spring / Flutter). */
+/** One layer of the main stack (e.g. Angular / Spring Boot / PostgreSQL); shown as a large hub in the hero network. */
 export interface CoreTech {
   layer: string;
   name: string;
@@ -26,6 +26,8 @@ export interface Profile {
   /** Hero intro; technology names listed in `coreStack` are highlighted when rendered. */
   intro: string;
   coreStack: CoreTech[];
+  /** Less-used technologies, shown as smaller hubs in the hero network. */
+  supportingStack: string[];
   aboutTitle: string;
   bio: string[];
   facts: ProfileFact[];

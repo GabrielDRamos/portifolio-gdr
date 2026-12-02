@@ -6,7 +6,7 @@ Referência visual: canvas de design no Claude — [Portfólio GDR — Redesign]
 
 ## Princípios (padrão valorizado por recrutadores)
 
-- **Entender em segundos**: nome, cargo (**Desenvolvedor Fullstack**) e stack principal (**Angular · Spring Boot · React Native · OracleDB**) visíveis acima da dobra, sem precisar rolar.
+- **Entender em segundos**: nome, cargo (**Desenvolvedor Fullstack**) e stack principal (**Angular · Spring Boot · React Native · PostgreSQL**) visíveis acima da dobra, sem precisar rolar.
 - **Escaneável**: seções numeradas, títulos curtos, listas com marcador `→` e tags de tecnologia em cada experiência.
 - **Contato sempre a um toque**: CTA de e-mail no hero, botão "Contato" fixo na navbar e bloco de contato ao final.
 - **Leve e rápido**: movimento sutil e com propósito (ver [Movimento](#movimento)), sem imagens pesadas; o único elemento 3D (hero) é carregado sob demanda, fora do bundle inicial; site estático com Lighthouse alto.
@@ -14,7 +14,7 @@ Referência visual: canvas de design no Claude — [Portfólio GDR — Redesign]
 
 ## Direção Visual
 
-- **Estilo**: Editorial técnico escuro, com detalhes em fonte mono que remetem a código (`stack.yml`, `01 — Sobre`).
+- **Estilo**: Editorial técnico escuro, com detalhes em fonte mono que remetem a código (`gabriel.dev`, `01 — Sobre`).
 - **Tema**: Dark mode único.
 
 | Token (`@theme`) | Valor | Uso |
@@ -47,7 +47,7 @@ Referência visual: canvas de design no Claude — [Portfólio GDR — Redesign]
 ## Seções (nesta ordem)
 
 1. **Navbar**: marca `gabriel.dev`, links Início / Sobre / Experiência / Formação / Projetos / Tecnologias (o link da seção visível fica destacado) e botão "Contato"; menu hambúrguer acessível no mobile (`aria-expanded`).
-2. **Início (Hero)**: status de disponibilidade, saudação, cargo em destaque, resumo com as tecnologias em negrito, CTAs (contato, experiência, GitHub, LinkedIn) e cartão `stack.yml` com as camadas da stack principal (Web / Back-end / Mobile / Banco de dados).
+2. **Início (Hero)**: status de disponibilidade, saudação, cargo em destaque, resumo com as tecnologias em negrito, CTAs (contato, experiência, GitHub, LinkedIn) e, ao fundo, a rede 3D com as tecnologias da stack principal (ver [Movimento](#movimento)).
 3. **01 — Sobre**: título de impacto, bio em dois parágrafos e grade de fatos rápidos (atuação, localização, status).
 4. **02 — Experiência**: cartões com período, local, selo "Atual", cargo, empresa, conquistas e tags de stack.
 5. **03 — Formação**: cartões de pós-graduação, graduação e certificações com nível, instituição e selo de status ("Concluída").
@@ -77,7 +77,7 @@ Animações de interface só com CSS (`transform`/`opacity`, propriedades explí
 
 - **Rolagem**: `scroll-behavior: smooth`, barra de progresso de leitura na navbar (scroll-driven animation, só onde há suporte) e link ativo da seção atual (scroll-spy).
 - **Hero**: entrada escalonada no carregamento; indicador "online" com pulso suave.
-- **Rede 3D da stack (hero)**: esfera de nós conectados (`StackNetworkComponent`, Three.js) que gira devagar e acompanha o mouse; os nós em âmbar são as tecnologias da stack principal (rótulos só em telas largas) e pulsos de luz percorrem as conexões como requisições. Fica atrás do conteúdo com máscara radial (à direita no desktop, de fundo e com 50% de opacidade no mobile), entra com fade após `@defer (on idle)` e usa as cores dos tokens. Pausa fora da tela ou com a aba oculta; com `prefers-reduced-motion` mostra um quadro estático; sem WebGL, simplesmente não aparece.
+- **Rede 3D da stack (hero)**: esfera de nós conectados (`StackNetworkComponent`, Three.js) que gira devagar e acompanha o mouse; os nós em âmbar grandes são a stack principal (`coreStack`) e os menores e mais apagados, as tecnologias de apoio (`supportingStack`); rótulos só em telas largas e pulsos de luz percorrem as conexões como requisições. Fica atrás do conteúdo com máscara radial (à direita no desktop, de fundo e com 50% de opacidade no mobile), entra com fade após `@defer (on idle)` e usa as cores dos tokens. Pausa fora da tela ou com a aba oculta; com `prefers-reduced-motion` mostra um quadro estático; sem WebGL, simplesmente não aparece.
 - **Projetos**: ao trocar o filtro, os cartões reentram escalonados.
 - **Menu mobile**: `animate.enter` / `animate.leave` do Angular com classes `menu-enter`, `menu-leave`, `menu-item-enter` e `icon-swap`.
 - **Hover**: cartões sobem 4px e reforçam a borda; setas `↗`/`→` deslocam levemente. Em telas touch o hover não dispara (Tailwind v4 usa `@media (hover: hover)`).

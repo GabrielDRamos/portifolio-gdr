@@ -6,13 +6,14 @@ export const PORTFOLIO_PROFILE: Profile = {
   brandSuffix: '.dev',
   role: 'Desenvolvedor Fullstack',
   intro:
-    'Construo produtos de ponta a ponta: interfaces web com Angular, APIs e regras de negócio com Spring Boot e PL/SQL sobre OracleDB, e aplicativos mobile com React Native e Flutter.',
+    'Construo produtos de ponta a ponta: interfaces web com Angular, APIs e regras de negócio com Spring Boot sobre PostgreSQL, e aplicativos mobile com React Native e Flutter.',
   coreStack: [
     { layer: 'front-end web', name: 'Angular', language: 'TypeScript' },
     { layer: 'back-end & APIs', name: 'Spring Boot', language: 'Java' },
     { layer: 'mobile', name: 'React Native', language: 'TypeScript' },
-    { layer: 'banco de dados', name: 'OracleDB', language: 'PL/SQL' },
+    { layer: 'banco de dados', name: 'PostgreSQL', language: 'SQL' },
   ],
+  supportingStack: ['TypeScript', 'Java', 'RabbitMQ', 'Docker', 'OracleDB', 'Flutter', 'Kotlin', 'GitLab'],
   aboutTitle: 'Do banco de dados à tela do celular.',
   bio: [
     'Sou desenvolvedor fullstack na Basis Tecnologia da Informação, onde trabalho remotamente na manutenção e no desenvolvimento de sistemas para o Ministério do Meio Ambiente, com Angular e TypeScript no front-end e Java com Spring Boot e PostgreSQL no back-end. Antes, como analista de sistemas na Unimed JP, atuei da análise de requisitos à implementação: aplicativo de beneficiários em React Native, sistema de agendamento online em Angular e Spring Boot e relatórios corporativos — sempre sobre a arquitetura MVC.',
@@ -252,8 +253,8 @@ export const PORTFOLIO_SKILLS: SkillGroup[] = [
     title: 'Spring Boot',
     items: [
       'Java',
-      'PL/SQL & OracleDB',
       'PostgreSQL',
+      'PL/SQL & OracleDB',
       'MySQL',
       'RabbitMQ',
       'Oracle APEX',

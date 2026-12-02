@@ -42,8 +42,10 @@ const DEFAULT_PALETTE: StackNetworkPalette = {
   `,
 })
 export class StackNetworkComponent {
-  /** Names shown on the highlighted hubs (core technologies). */
-  readonly labels = input.required<readonly string[]>();
+  /** Main technologies, drawn as large hubs. */
+  readonly primary = input.required<readonly string[]>();
+  /** Less-used technologies, drawn as smaller hubs. */
+  readonly secondary = input<readonly string[]>([]);
 
   protected readonly ready = signal(false);
 
@@ -80,7 +82,8 @@ export class StackNetworkComponent {
 
     const host = this.host.nativeElement;
     const scene = createStackNetworkScene(this.canvas().nativeElement, {
-      labels: this.labels(),
+      primary: this.primary(),
+      secondary: this.secondary(),
       palette: this.readPalette(view),
       dense: view.matchMedia('(min-width: 768px)').matches,
     });

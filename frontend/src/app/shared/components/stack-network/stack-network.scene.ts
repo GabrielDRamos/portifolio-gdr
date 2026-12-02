@@ -35,7 +35,10 @@ export interface StackNetworkPalette {
 }
 
 export interface StackNetworkOptions {
-  labels: readonly string[];
+  /** Main technologies: large, bright hubs. */
+  primary: readonly string[];
+  /** Less-used technologies: smaller, dimmer hubs. */
+  secondary: readonly string[];
   palette: StackNetworkPalette;
   /** Fewer nodes and pulses for small screens. */
   dense: boolean;
@@ -48,6 +51,18 @@ export interface StackNetworkScene {
   setPointer(x: number, y: number): void;
   dispose(): void;
 }
+
+interface Hub {
+  node: number;
+  name: string;
+  primary: boolean;
+}
+
+/** Visual weight of each hub tier. */
+const HUB_STYLE = {
+  primary: { radius: 1, scale: 0.22, opacity: 0.8, labelHeight: 0.09 },
+  secondary: { radius: 0.94, scale: 0.11, opacity: 0.5, labelHeight: 0.058 },
+} as const;
 
 interface Pulse {
   from: number;
@@ -128,7 +143,7 @@ export function createStackNetworkScene(
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
   renderer.setClearColor(0x000000, 0);
 
-  const { palette, labels } = options;
+  const { palette, primary, secondary } = options;
   const random = seededRandom(2017);
   const scene = new Scene();
   const fog = new Fog(new Color(palette.canvas), 3, 6);
@@ -141,15 +156,34 @@ export function createStackNetworkScene(
 
   // --- Nodes: a Fibonacci sphere with jittered depth; hubs sit on the surface. ---
   const count = options.dense ? 72 : 46;
-  const hubs = labels.map((_, k) => Math.round(((k + 0.5) / labels.length) * (count - 1)));
-  const hubSet = new Set(hubs);
+  // Hubs take evenly spaced slots of the sphere; primaries are spread out and secondaries fill the gaps.
+  const total = Math.min(primary.length + secondary.length, count);
+  const primarySlots = new Set(primary.map((_, i) => Math.floor((i * total) / primary.length)));
+  const hubs: Hub[] = [];
+  let nextPrimary = 0;
+  let nextSecondary = 0;
+  for (let k = 0; k < total; k++) {
+    const node = Math.round(((k + 0.5) / total) * (count - 1));
+    const takePrimary =
+      nextPrimary < primary.length && (primarySlots.has(k) || nextSecondary >= secondary.length);
+    if (takePrimary) {
+      hubs.push({ node, name: primary[nextPrimary++], primary: true });
+    } else {
+      hubs.push({ node, name: secondary[nextSecondary++], primary: false });
+    }
+  }
+  const hubByNode = new Map(hubs.map((hub, index) => [hub.node, index]));
   const golden = Math.PI * (3 - Math.sqrt(5));
   const nodes: Vector3[] = [];
   for (let i = 0; i < count; i++) {
     const y = 1 - ((i + 0.5) / count) * 2;
     const ring = Math.sqrt(1 - y * y);
     const theta = golden * i;
-    const radius = hubSet.has(i) ? 1 : 0.7 + random() * 0.32;
+    const hubIndex = hubByNode.get(i);
+    const radius =
+      hubIndex === undefined
+        ? 0.7 + random() * 0.32
+        : HUB_STYLE[hubs[hubIndex].primary ? 'primary' : 'secondary'].radius;
     nodes.push(new Vector3(Math.cos(theta) * ring, y, Math.sin(theta) * ring).multiplyScalar(radius));
   }
 
@@ -162,7 +196,7 @@ export function createStackNetworkScene(
       .map((other, j) => ({ j, d: node.distanceToSquared(other) }))
       .filter(({ j }) => j !== i)
       .sort((a, b) => a.d - b.d)
-      .slice(0, hubSet.has(i) ? NEIGHBORS + 1 : NEIGHBORS);
+      .slice(0, hubByNode.has(i) ? NEIGHBORS + 1 : NEIGHBORS);
     for (const { j } of nearest) {
       const key = i < j ? `${i}-${j}` : `${j}-${i}`;
       if (!edgeKeys.has(key)) {
@@ -197,7 +231,7 @@ export function createStackNetworkScene(
     [1, 0],
   ]);
 
-  const plainNodes = nodes.filter((_, i) => !hubSet.has(i));
+  const plainNodes = nodes.filter((_, i) => !hubByNode.has(i));
   const nodePositions = new Float32Array(plainNodes.length * 3);
   plainNodes.forEach((node, k) => node.toArray(nodePositions, k * 3));
   const nodeGeometry = new BufferGeometry();
@@ -211,46 +245,47 @@ export function createStackNetworkScene(
   });
   group.add(new Points(nodeGeometry, nodeMaterial));
 
-  // --- Hubs (core technologies): glowing sprites with a label above each one. ---
-  const HUB_SCALE = 0.2;
+  // --- Hubs (technologies): glowing sprites with a label above each one; secondaries are smaller. ---
   const hubMaterials: SpriteMaterial[] = [];
   const hubSprites: Sprite[] = [];
   const labelSprites: Sprite[] = [];
   const labelTextures: Texture[] = [];
-  hubs.forEach((nodeIndex, k) => {
+  for (const hub of hubs) {
+    const style = HUB_STYLE[hub.primary ? 'primary' : 'secondary'];
     const material = new SpriteMaterial({
       map: glowTexture,
       color: palette.accent,
       transparent: true,
+      opacity: style.opacity,
       depthWrite: false,
       blending: AdditiveBlending,
     });
     const sprite = new Sprite(material);
-    sprite.position.copy(nodes[nodeIndex]);
-    sprite.scale.setScalar(HUB_SCALE);
+    sprite.position.copy(nodes[hub.node]);
+    sprite.scale.setScalar(style.scale);
     group.add(sprite);
     hubMaterials.push(material);
     hubSprites.push(sprite);
 
-    const { texture, aspect } = labelTexture(labels[k], palette.label);
+    const { texture, aspect } = labelTexture(hub.name, hub.primary ? palette.label : palette.node);
     labelTextures.push(texture);
     const label = new Sprite(new SpriteMaterial({ map: texture, transparent: true, depthWrite: false }));
-    label.position.copy(nodes[nodeIndex]);
-    label.center.set(0.5, -0.55); // Anchor below the texture so the text floats above the hub.
-    const labelHeight = 0.075;
-    label.scale.set(labelHeight * aspect, labelHeight, 1);
+    label.position.copy(nodes[hub.node]);
+    label.center.set(0.5, hub.primary ? -0.55 : -0.35); // Anchor below the texture so the text floats above the hub.
+    label.scale.set(style.labelHeight * aspect, style.labelHeight, 1);
     label.renderOrder = 2;
     group.add(label);
     labelSprites.push(label);
-  });
+  }
   const hubFlash = hubs.map(() => 0);
 
-  // --- Pulses: light travelling along edges, starting at a hub and hopping between nodes. ---
+  // --- Pulses: light travelling along edges, starting at a main hub and hopping between nodes. ---
   const pulseCount = options.dense ? 14 : 8;
   const pulses: Pulse[] = [];
+  const primaryNodes = hubs.filter((hub) => hub.primary).map((hub) => hub.node);
+  const spawnNodes = primaryNodes.length > 0 ? primaryNodes : [0];
   const spawn = (pulse: Pulse): void => {
-    const hub = Math.floor(random() * hubs.length);
-    pulse.from = hubs[hub];
+    pulse.from = spawnNodes[Math.floor(random() * spawnNodes.length)];
     const neighbors = adjacency[pulse.from];
     pulse.to = neighbors[Math.floor(random() * neighbors.length)];
     pulse.progress = 0;
@@ -309,8 +344,8 @@ export function createStackNetworkScene(
       const length = nodes[pulse.from].distanceTo(nodes[pulse.to]) || 1;
       pulse.progress += (dt * pulse.speed) / length;
       if (pulse.progress >= 1) {
-        const hubIndex = hubs.indexOf(pulse.to);
-        if (hubIndex >= 0) {
+        const hubIndex = hubByNode.get(pulse.to);
+        if (hubIndex !== undefined) {
           hubFlash[hubIndex] = 1;
         }
         pulse.hops += 1;
@@ -334,9 +369,10 @@ export function createStackNetworkScene(
     trailGeometry.attributes['position'].needsUpdate = true;
 
     hubSprites.forEach((sprite, k) => {
+      const style = HUB_STYLE[hubs[k].primary ? 'primary' : 'secondary'];
       hubFlash[k] *= Math.exp(-dt * 2.8);
-      sprite.scale.setScalar(HUB_SCALE * (1 + hubFlash[k] * 0.9));
-      hubMaterials[k].opacity = 0.8 + hubFlash[k] * 0.2;
+      sprite.scale.setScalar(style.scale * (1 + hubFlash[k] * 0.9));
+      hubMaterials[k].opacity = style.opacity + hubFlash[k] * (1 - style.opacity);
     });
   };
 
@@ -360,13 +396,13 @@ export function createStackNetworkScene(
       const visibleHeight = 2 * CAMERA_Z * Math.tan((FOV * Math.PI) / 360);
       const visibleWidth = visibleHeight * aspect;
       const wide = aspect >= 1.15;
-      // Wide (desktop): sphere sits to the right, around the stack card. Narrow: centered near the top.
+      // Wide (desktop): sphere sits to the right of the hero text. Narrow: centered near the top.
       const diameter = wide
-        ? Math.min(visibleWidth * 0.52, visibleHeight * 0.95)
+        ? Math.min(visibleWidth * 0.42, visibleHeight * 0.95)
         : Math.min(visibleWidth * 0.95, visibleHeight * 0.8);
       const scale = diameter / 2;
       group.scale.setScalar(scale);
-      group.position.set(wide ? visibleWidth * 0.2 : 0, wide ? 0 : visibleHeight * 0.06, 0);
+      group.position.set(wide ? visibleWidth * 0.27 : 0, wide ? 0 : visibleHeight * 0.06, 0);
       fog.near = CAMERA_Z - scale * 0.2;
       fog.far = CAMERA_Z + scale * 2.4;
 

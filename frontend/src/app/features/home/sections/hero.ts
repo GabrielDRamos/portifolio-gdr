@@ -17,18 +17,18 @@ interface IntroSegment {
     <section
       id="inicio"
       aria-labelledby="hero-title"
-      class="relative isolate flex flex-col gap-12 pt-14 pb-16 sm:pt-20 md:pb-24 lg:flex-row lg:items-center lg:gap-14 lg:pt-28"
+      class="relative isolate flex flex-col pt-14 pb-16 sm:pt-20 md:pb-24 lg:min-h-[38rem] lg:justify-center lg:pt-28"
     >
       <!-- Rede 3D da stack (Three.js), decorativa e carregada sob demanda -->
       <div
-        class="pointer-events-none absolute -inset-x-5 top-0 -z-10 h-[34rem] opacity-50 [mask-image:radial-gradient(ellipse_at_50%_38%,black_20%,transparent_68%)] sm:-inset-x-8 lg:inset-y-0 lg:h-auto lg:opacity-100 lg:[mask-image:radial-gradient(ellipse_60%_75%_at_72%_50%,black_45%,transparent_100%)]"
+        class="pointer-events-none absolute -inset-x-5 top-0 -z-10 h-[34rem] opacity-50 [mask-image:radial-gradient(ellipse_at_50%_38%,black_20%,transparent_68%)] sm:-inset-x-8 lg:inset-y-0 lg:h-auto lg:opacity-100 lg:[mask-image:radial-gradient(ellipse_50%_75%_at_77%_50%,black_50%,transparent_100%)]"
       >
         @defer (on idle) {
-          <app-stack-network [labels]="networkLabels()" />
+          <app-stack-network [primary]="networkLabels()" [secondary]="profile().supportingStack" />
         }
       </div>
 
-      <div class="min-w-0 flex-[1.6]">
+      <div class="min-w-0 lg:max-w-2xl">
         <p
           appReveal
           class="mb-6 inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5 text-[13px] text-ink-soft"
@@ -84,35 +84,6 @@ interface IntroSegment {
             }
           </div>
         </div>
-      </div>
-
-      <!-- Cartão de stack principal -->
-      <div
-        appReveal
-        [revealDelay]="260"
-        class="min-w-0 flex-1 overflow-hidden rounded-2xl border border-line bg-surface/75 backdrop-blur-[3px] ui-transition duration-300 hover:border-line-strong"
-      >
-        <div class="flex items-center justify-between border-b border-line px-5 py-3.5 font-mono text-[13px] text-ink-muted">
-          <span>stack.yml</span>
-          <span class="text-xs">fullstack</span>
-        </div>
-        <ul>
-          @for (tech of profile().coreStack; track tech.name; let i = $index) {
-            <li
-              appReveal
-              [revealDelay]="380 + i * 90"
-              class="group flex items-center justify-between gap-4 border-b border-line px-5 py-5 ui-transition last:border-b-0 hover:bg-surface-2/60"
-            >
-              <div>
-                <p class="font-mono text-xs text-ink-muted">0{{ i + 1 }} · {{ tech.layer }}</p>
-                <p class="mt-1.5 font-display text-[22px] font-semibold ui-transition group-hover:translate-x-1">
-                  {{ tech.name }}
-                </p>
-              </div>
-              <span class="font-mono text-xs text-accent">{{ tech.language }}</span>
-            </li>
-          }
-        </ul>
       </div>
     </section>
   `,
