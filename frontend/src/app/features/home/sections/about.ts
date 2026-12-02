@@ -10,13 +10,14 @@ import { SectionHeadingComponent } from './section-heading';
   template: `
     <section
       id="sobre"
+      tabindex="-1"
       aria-labelledby="sobre-title"
       class="flex flex-col gap-10 border-t border-line py-16 md:py-24 lg:flex-row"
     >
       <app-section-heading
         appReveal
         class="lg:flex-1"
-        index="01"
+        index="03"
         label="Sobre"
         headingId="sobre-title"
         [title]="profile().aboutTitle"

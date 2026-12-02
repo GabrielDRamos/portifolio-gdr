@@ -1,6 +1,9 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { DEFAULT_SEO } from '../../core/config/site.config';
 import { PortfolioService } from '../../core/services/portfolio.service';
+import { SeoService } from '../../core/services/seo.service';
 import { NavbarComponent } from '../../shared/components/navbar/navbar';
+import { SiteFooterComponent } from '../../shared/components/site-footer/site-footer';
 import { AboutSectionComponent } from './sections/about';
 import { ContactSectionComponent } from './sections/contact';
 import { EducationSectionComponent } from './sections/education';
@@ -13,17 +16,17 @@ import { TechnologiesSectionComponent } from './sections/technologies';
   selector: 'app-home',
   imports: [
     NavbarComponent,
+    SiteFooterComponent,
     HeroSectionComponent,
-    AboutSectionComponent,
-    ExperienceSectionComponent,
-    EducationSectionComponent,
     ProjectsSectionComponent,
+    ExperienceSectionComponent,
+    AboutSectionComponent,
+    EducationSectionComponent,
     TechnologiesSectionComponent,
     ContactSectionComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <!-- overflow-x-clip: the hero's full-bleed 3D canvas must not cause horizontal scrolling. -->
     <div class="min-h-dvh overflow-x-clip bg-canvas text-ink">
       <a
         href="#conteudo"
@@ -32,30 +35,27 @@ import { TechnologiesSectionComponent } from './sections/technologies';
         Pular para o conteúdo
       </a>
 
-      <app-navbar [brand]="profile().brand" [brandSuffix]="profile().brandSuffix" [email]="profile().email" />
+      <app-navbar [brand]="profile().brand" [brandSuffix]="profile().brandSuffix" [resume]="profile().resume" />
 
+      <!-- Ordem: apresentação + stack → projetos → experiência → sobre e formação → tecnologias → contato -->
       <main id="conteudo" class="mx-auto max-w-6xl px-5 sm:px-8">
         <app-hero-section />
-        <app-about-section />
-        <app-experience-section />
-        <app-education-section />
         <app-projects-section />
+        <app-experience-section />
+        <app-about-section />
+        <app-education-section />
         <app-technologies-section />
         <app-contact-section />
       </main>
 
-      <footer class="border-t border-line">
-        <div
-          class="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-7 text-sm text-ink-muted sm:flex-row sm:justify-between sm:px-8"
-        >
-          <p>© {{ currentYear }} {{ profile().fullName }}</p>
-          <p class="font-mono text-[13px]">Feito com Angular + Tailwind CSS</p>
-        </div>
-      </footer>
+      <app-site-footer [fullName]="profile().fullName" />
     </div>
   `,
 })
 export class HomeComponent {
   protected readonly profile = inject(PortfolioService).profile;
-  protected readonly currentYear = new Date().getFullYear();
+
+  constructor() {
+    inject(SeoService).update({ title: DEFAULT_SEO.title, description: DEFAULT_SEO.description, path: '/' });
+  }
 }

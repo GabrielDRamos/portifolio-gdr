@@ -1,35 +1,35 @@
 # Design System — portifolio-gdr
 
-Diretrizes visuais para manter consistência, legibilidade e excelente experiência **Mobile-First** usando **Tailwind CSS v4**.
+Diretrizes visuais para manter consistência, legibilidade e uma boa experiência **Mobile-First** usando **Tailwind CSS v4**.
 
 Referência visual: canvas de design no Claude — [Portfólio GDR — Redesign](https://claude.ai/artifact/EYCTYnLwaXB1xLWnhCyBda) (artboards Desktop 1440 e Mobile 390).
 
-## Princípios (padrão valorizado por recrutadores)
+## Princípios
 
-- **Entender em segundos**: nome, cargo (**Desenvolvedor Fullstack**) e stack principal (**Angular · Spring Boot · React Native · PostgreSQL**) visíveis acima da dobra, sem precisar rolar.
-- **Escaneável**: seções numeradas, títulos curtos, listas com marcador `→` e tags de tecnologia em cada experiência.
-- **Contato sempre a um toque**: CTA de e-mail no hero, botão "Contato" fixo na navbar e bloco de contato ao final.
-- **Leve e rápido**: movimento sutil e com propósito (ver [Movimento](#movimento)), sem imagens pesadas; o único elemento 3D (hero) é carregado sob demanda, fora do bundle inicial; site estático com Lighthouse alto.
-- **Conteúdo real**: nada de números inventados — placeholders entre colchetes (`[Empresa]`) até serem preenchidos.
+- **Entender em segundos**: nome, cargo (**Desenvolvedor Fullstack**) e especialidade (**Java, Spring Boot e Angular**) visíveis acima da dobra, com acesso direto a projetos e currículo.
+- **Escaneável**: seções numeradas, títulos curtos, listas com marcador `→` e tags de tecnologia em cada experiência e projeto.
+- **Contato sempre a um toque**: botão "Contato" fixo na navegação e bloco de contato ao final, com e-mail e opção de copiar o endereço.
+- **Leve**: movimento sutil e com propósito (ver [Movimento](#movimento)); o 3D é opcional e carregado sob demanda, fora do bundle inicial; o HTML inicial já traz o conteúdo (prerender).
+- **Conteúdo real**: nada de números, links ou resultados inventados. Sem informação confiável, o bloco é omitido; imagens de exemplo são identificadas como ilustrativas.
 
 ## Direção Visual
 
-- **Estilo**: Editorial técnico escuro, com detalhes em fonte mono que remetem a código (`gabriel.dev`, `01 — Sobre`).
-- **Tema**: Dark mode único.
+- **Estilo**: editorial técnico escuro, com detalhes em fonte mono que remetem a código (`gabriel.dev`, `01 — Projetos`).
+- **Tema**: dark mode único.
 
 | Token (`@theme`) | Valor | Uso |
 | --- | --- | --- |
 | `--color-canvas` | `#0b0b0d` | Fundo base |
 | `--color-surface` | `#131316` | Cartões e superfícies elevadas |
-| `--color-surface-2` | `#1c1c21` | Tags dentro de cartões |
+| `--color-surface-2` | `#1c1c21` | Tags e quadros de mídia dentro de cartões |
 | `--color-line` | `#24242a` | Bordas e divisórias |
 | `--color-line-strong` | `#3f3f46` | Bordas de botões secundários e tags |
 | `--color-ink` | `#f4f4f5` | Texto principal |
 | `--color-ink-soft` | `#d4d4d8` | Texto de leitura |
 | `--color-ink-muted` | `#a1a1aa` | Texto secundário / metadados |
-| `--color-accent` | `#f5a524` | Acento único (âmbar): CTAs, foco, rótulos de seção |
+| `--color-accent` | `#f5a524` | Acento único (âmbar): CTAs, foco, rótulos de seção, hubs da rede 3D |
 | `--color-accent-strong` | `#ffb940` | Hover do CTA principal |
-| `--color-online` | `#4ade80` | Indicador "disponível" / experiência atual |
+| `--color-online` | `#4ade80` | Selo "Atual" na experiência e status "Concluída" na formação |
 
 ## Tipografia
 
@@ -40,32 +40,40 @@ Referência visual: canvas de design no Claude — [Portfólio GDR — Redesign]
 
 ## Layout
 
-- Container `max-w-6xl mx-auto`, padding `px-5` → `sm:px-8`.
+- Container `max-w-6xl mx-auto` (detalhe de projeto: `max-w-4xl`), padding `px-5` → `sm:px-8`.
 - Seções separadas por `border-t border-line` e `py-16` → `md:py-24`.
 - Alvos de toque mínimos de `44px` (`min-h-11`); CTAs principais com `48px` (`min-h-12`).
+- Mídias em quadro de proporção fixa 16:10, com espaço reservado antes do carregamento.
 
 ## Seções (nesta ordem)
 
-1. **Navbar**: marca `gabriel.dev`, links Início / Sobre / Experiência / Formação / Projetos / Tecnologias (o link da seção visível fica destacado) e botão "Contato"; menu hambúrguer acessível no mobile (`aria-expanded`).
-2. **Início (Hero)**: status de disponibilidade, saudação, cargo em destaque, resumo com as tecnologias em negrito, CTAs (contato, experiência, GitHub, LinkedIn) e, ao fundo, a rede 3D com as tecnologias da stack principal (ver [Movimento](#movimento)).
-3. **01 — Sobre**: título de impacto, bio em dois parágrafos e grade de fatos rápidos (atuação, localização, status).
+1. **Navegação**: marca `gabriel.dev`, links Projetos / Experiência / Sobre / Formação / Tecnologias (o link da seção visível fica destacado), "Currículo ↗" (abre o PDF, só quando configurado) e botão "Contato"; menu móvel opaco com `aria-expanded` e `aria-controls`.
+2. **Início (hero)**: saudação, cargo como `h1`, especialidade, resumo com as tecnologias em negrito, CTAs "Ver projetos" e "Baixar currículo" (ou "Ver experiência" sem currículo), GitHub e LinkedIn. Rede 3D (Three.js) só com a stack principal — Angular, Spring Boot, React Native e PostgreSQL — à direita no desktop e abaixo dos botões no celular. É decorativa (`aria-hidden`); a mesma lista existe em HTML para leitores de tela.
+3. **01 — Projetos**: filtro pela tecnologia principal (Todos + opções derivadas dos projetos publicados, com `aria-pressed` e anúncio da quantidade exibida), grupos "Destaques" e "Outros projetos" (títulos de grupos vazios ficam ocultos) e cards com prévia, tipo, ano, contribuição, tecnologias e links. Cada card leva ao detalhe `/projetos/<slug>`.
 4. **02 — Experiência**: cartões com período, local, selo "Atual", cargo, empresa, conquistas e tags de stack.
-5. **03 — Formação**: cartões de pós-graduação, graduação e certificações com nível, instituição e selo de status ("Concluída").
-6. **04 — Projetos**: filtro pela tecnologia principal de cada projeto (Todos / Angular / Kotlin / React…) e cartões em formato de mini case study — tipo, ano, problema/solução, conquistas, stack e links de código/demo.
-7. **05 — Tecnologias**: quatro grupos (Front-end, Back-end, Mobile, Ferramentas) com a tecnologia âncora em destaque.
-8. **Contato + Footer**: chamada final com e-mail e rodapé enxuto.
+5. **03 — Sobre**: título, bio e grade de fatos rápidos.
+6. **04 — Formação**: pós-graduação, graduação e cursos, com nível, instituição e status.
+7. **05 — Tecnologias**: quatro grupos (Front-end, Back-end, Mobile, Ferramentas).
+8. **Contato + rodapé**: chamada final com e-mail, copiar e-mail (com alternativa se a cópia falhar) e currículo.
 
-A ordem segue o fluxo de leitura de um recrutador: quem é → contexto → onde já trabalhou → onde estudou → o que já construiu → detalhamento técnico → como falar com você.
+A ordem segue o fluxo de leitura de um recrutador: quem é e qual a stack principal → o que já construiu → onde trabalhou → quem é e onde estudou → detalhamento técnico → como falar com você.
 
-## Acessibilidade & Movimento
+**Detalhe de projeto**: voltar aos projetos, nome, resumo, tecnologias e links; imagens e vídeo com legenda (e "Descrição do vídeo"); blocos do estudo de caso só quando há conteúdo; botão final "Ver todos os projetos". Slug inexistente ou rascunho mostra "Página não encontrada." com retorno à listagem.
 
-- Contraste mínimo **WCAG AA** (todo texto ≥ 4.5:1 sobre o fundo).
-- Link "Pular para o conteúdo" e foco visível por teclado (contorno âmbar).
-- `prefers-reduced-motion: reduce` desativa a rolagem suave, o reveal e reduz todas as animações/transições ao estado final instantâneo (regra global em `styles.css`).
+## Acessibilidade
+
+O que foi verificado neste projeto (não é uma auditoria WCAG completa):
+
+- **Contraste dos tokens de texto**, calculado pela fórmula de luminância relativa da WCAG: `ink`, `ink-soft` e `ink-muted` sobre `canvas`, `surface` e `surface-2` ficam entre **6,6:1** (`ink-muted` sobre `surface-2`) e **17,9:1**; `accent` sobre os fundos, de **8,3:1** a **9,6:1**; texto `canvas` sobre `accent` **9,6:1** e sobre `online` **11,3:1**. Todos acima de 4,5:1.
+- **Bordas** `line` (1,3:1) e `line-strong` (1,9:1) sobre `canvas` ficam abaixo de 3:1. São decorativas: os controles são identificados pelo texto, e estados selecionados usam preenchimento âmbar.
+- Link "Pular para o conteúdo", um `h1` por página e foco visível por teclado (contorno âmbar).
+- `prefers-reduced-motion: reduce` desativa a rolagem suave, o reveal e as animações (regra global em `styles.css`).
+
+Pendente: auditoria com leitor de tela, zoom de 200% em todas as seções e ferramenta automatizada de contraste sobre a página renderizada.
 
 ## Movimento
 
-Animações de interface só com CSS (`transform`/`opacity`, propriedades explícitas — nunca `transition: all`). A única exceção é a rede 3D do hero (Three.js), descrita abaixo.
+Animações de interface só com CSS (`transform`/`opacity`, propriedades explícitas — nunca `transition: all`). A exceção é a rede 3D do hero (Three.js): carregada sob demanda quando o navegador fica ocioso, pausa fora da tela ou com a aba oculta e, com movimento reduzido, desenha um quadro parado.
 
 | Token / utilitário | Valor | Uso |
 | --- | --- | --- |
@@ -73,11 +81,10 @@ Animações de interface só com CSS (`transform`/`opacity`, propriedades explí
 | `--ease-in` | `cubic-bezier(0.55, 0, 1, 0.45)` | Saídas curtas (fechar menu) |
 | `ui-transition` | cor, borda, fundo, `translate`, `scale` · 200ms | Todo elemento interativo |
 | `ui-press` | `scale: 0.97` em `:active` | Botões e links (feedback de toque) |
-| `appReveal` (`RevealDirective`) | fade + 20px para cima · 700ms | Elementos ao entrar na viewport; `[revealDelay]` escalona irmãos (~80ms) |
+| `hero-enter` | fade + 20px para cima · 650ms, `--enter-delay` | Entrada do hero, só em CSS: visível sem esperar o JavaScript |
+| `appReveal` (`RevealDirective`) | fade + 20px para cima · 700ms | Elementos ao entrar na viewport; `[revealDelay]` escalona irmãos (~80ms). Só ocultos quando o navegador executa scripts (`scripting: enabled`) |
 
-- **Rolagem**: `scroll-behavior: smooth`, barra de progresso de leitura na navbar (scroll-driven animation, só onde há suporte) e link ativo da seção atual (scroll-spy).
-- **Hero**: entrada escalonada no carregamento; indicador "online" com pulso suave.
-- **Rede 3D da stack (hero)**: esfera de nós conectados (`StackNetworkComponent`, Three.js) que gira devagar e acompanha o mouse; os nós em âmbar grandes são a stack principal (`coreStack`) e os menores e mais apagados, as tecnologias de apoio (`supportingStack`); rótulos só em telas largas e pulsos de luz percorrem as conexões como requisições. O canvas ocupa a largura toda da janela (full-bleed, sem cortes na borda do container); no desktop a esfera é dimensionada para caber num espaço reservado à direita do texto (`[focus]`), e abaixo de `lg` vira fundo com máscara radial e 50% de opacidade, entra com fade após `@defer (on idle)` e usa as cores dos tokens. Pausa fora da tela ou com a aba oculta; com `prefers-reduced-motion` mostra um quadro estático; sem WebGL, simplesmente não aparece.
+- **Rolagem**: `scroll-behavior: smooth`, barra de progresso de leitura na navegação (scroll-driven animation, só onde há suporte) e link ativo da seção atual (scroll-spy).
 - **Projetos**: ao trocar o filtro, os cartões reentram escalonados.
-- **Menu mobile**: `animate.enter` / `animate.leave` do Angular com classes `menu-enter`, `menu-leave`, `menu-item-enter` e `icon-swap`.
+- **Menu móvel**: `animate.enter` / `animate.leave` do Angular com classes `menu-enter`, `menu-leave`, `menu-item-enter` e `icon-swap`.
 - **Hover**: cartões sobem 4px e reforçam a borda; setas `↗`/`→` deslocam levemente. Em telas touch o hover não dispara (Tailwind v4 usa `@media (hover: hover)`).

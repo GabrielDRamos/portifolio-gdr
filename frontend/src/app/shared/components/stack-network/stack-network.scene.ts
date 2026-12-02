@@ -86,7 +86,7 @@ const FOV = 40;
 const NEIGHBORS = 3;
 const MAX_HOPS = 7;
 /** Sphere radius relative to the focus box: leaves room for perspective growth and hub labels. */
-const FIT_RATIO = 0.78;
+const FIT_RATIO = 0.9;
 
 /** Small deterministic PRNG so the layout is identical on every visit. */
 function seededRandom(seed: number): () => number {

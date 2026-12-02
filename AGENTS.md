@@ -12,15 +12,17 @@ Portfólio pessoal desenvolvido 100% em **Angular 22+** (TypeScript estrito, Sta
 
 ### Escopo Funcional (MVP)
 
-Portfólio de **Desenvolvedor Fullstack** (Angular · Spring Boot · React Native · PostgreSQL), página única nesta ordem:
+Portfólio de **Desenvolvedor Fullstack** (Angular · Spring Boot · React Native · PostgreSQL). Página inicial nesta ordem:
 
-- Início (hero com cargo, stack principal e CTAs de contato)
-- Sobre (bio, fatos rápidos, links sociais)
+- Início (hero com cargo, especialidade, CTAs de projetos e currículo, e a rede 3D com a stack principal)
+- Projetos (cards com filtro por tecnologia principal; cada projeto publicado tem página própria em `/projetos/:slug`)
 - Experiência profissional (cartões com conquistas e stack)
-- Formação (graduação, pós-graduação e certificações)
-- Projetos (mini case studies com filtro por tecnologia)
+- Sobre (bio, fatos rápidos)
+- Formação (graduação, pós-graduação e cursos)
 - Tecnologias (agrupadas em Front-end, Back-end, Mobile e Ferramentas)
-- Contato (e-mail) e footer
+- Contato (e-mail e currículo) e footer
+
+Projetos são cadastrados só por dados (`frontend/src/app/core/data/projects.data.ts`), seguindo [docs/PROJETOS.md](docs/PROJETOS.md). A home e os projetos publicados são pré-renderizados no build: código que usa APIs do navegador deve rodar em `afterNextRender` ou em eventos.
 
 ## Convenções Gerais
 

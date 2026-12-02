@@ -1,0 +1,39 @@
+{
+  "$comment": "Exemplo de referência para um projeto futuro. NÃO é importado pelo site. Substitua todos os valores entre < > e remova esta chave ao copiar para frontend/src/app/core/data/projects.data.ts. Mantenha publication como draft até o conteúdo estar completo e verificado. Guia: docs/PROJETOS.md.",
+  "id": "<slug-do-projeto>",
+  "slug": "<slug-do-projeto>",
+  "title": "<Nome do projeto>",
+  "category": "fullstack",
+  "publication": "draft",
+  "featured": false,
+  "order": 7,
+  "summary": "<Uma ou duas frases: o que o projeto faz e para quem.>",
+  "technologies": ["angular", "typescript", "java", "spring-boot", "postgresql"],
+  "primaryTechnologies": ["angular", "java", "spring-boot"],
+  "media": [
+    {
+      "id": "<slug-do-projeto>-tela-principal",
+      "kind": "image",
+      "origin": "real",
+      "src": "/assets/projects/<slug-do-projeto>/tela-principal.webp",
+      "alt": "<O que a imagem mostra.>",
+      "width": 1600,
+      "height": 1000,
+      "caption": "<Legenda da imagem.>"
+    }
+  ],
+  "links": [
+    {
+      "kind": "repository",
+      "label": "Código",
+      "href": "https://github.com/<usuario>/<repositorio>"
+    }
+  ],
+  "caseStudy": {
+    "problem": "<Problema e contexto.>",
+    "contribution": "<O que você fez no projeto.>",
+    "solution": "<Como o problema foi resolvido.>",
+    "decisions": ["<Decisão técnica e o motivo.>"],
+    "outcome": "<Resultado verificável. Sem números que não foram medidos.>"
+  }
+}

@@ -59,6 +59,11 @@
     outline-offset: 2px;
   }
 
+  /* Sections receive programmatic focus after anchor navigation; no ring around a whole section. */
+  [tabindex='-1']:focus {
+    outline: none;
+  }
+
   /* Respect the OS setting: motion collapses to its end state instantly. */
   @media (prefers-reduced-motion: reduce) {
     html {
@@ -93,13 +98,21 @@
 
 @layer components {
   /* ---------- Scroll reveal (RevealDirective) ---------- */
-  @media (prefers-reduced-motion: no-preference) {
+  /* Only hidden when scripts can reveal it: the prerendered content stays visible without JavaScript. */
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
     .reveal:not(.is-revealed) {
       opacity: 0;
     }
 
     .reveal.is-revealed {
       animation: reveal-up 700ms var(--ease-out) var(--reveal-delay, 0ms) both;
+    }
+  }
+
+  /* ---------- Hero entrance (CSS only: visible without waiting for JavaScript) ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-enter {
+      animation: reveal-up 650ms var(--ease-out) var(--enter-delay, 0ms) both;
     }
   }
 

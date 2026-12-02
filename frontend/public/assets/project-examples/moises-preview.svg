@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img">
+  <!-- Prévia ilustrativa: composição conceitual, não é uma captura do aplicativo. -->
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="40%" r="60%">
+      <stop offset="0" stop-color="#1c1c21"/>
+      <stop offset="1" stop-color="#0f0f12"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#glow)"/>
+
+  <!-- Cartões flutuantes de sugestão -->
+  <g opacity="0.9">
+    <rect x="548" y="150" width="172" height="58" rx="12" fill="#17171b" stroke="#2a2a31" stroke-width="2"/>
+    <circle cx="570" cy="179" r="6" fill="#f5a524"/>
+    <rect x="586" y="168" width="104" height="8" rx="4" fill="#d4d4d8"/>
+    <rect x="586" y="184" width="70" height="7" rx="3.5" fill="#3f3f46"/>
+    <rect x="84" y="300" width="166" height="58" rx="12" fill="#17171b" stroke="#2a2a31" stroke-width="2"/>
+    <circle cx="106" cy="329" r="6" fill="#f5a524"/>
+    <rect x="122" y="318" width="96" height="8" rx="4" fill="#d4d4d8"/>
+    <rect x="122" y="334" width="62" height="7" rx="3.5" fill="#3f3f46"/>
+  </g>
+
+  <!-- Celular -->
+  <rect x="285" y="28" width="230" height="444" rx="34" fill="#17171b" stroke="#2a2a31" stroke-width="2"/>
+  <rect x="297" y="40" width="206" height="420" rx="24" fill="#111114"/>
+  <rect x="370" y="50" width="60" height="8" rx="4" fill="#24242a"/>
+
+  <!-- Cabeçalho do app -->
+  <rect x="317" y="78" width="92" height="10" rx="5" fill="#3f3f46"/>
+
+  <!-- Campo com a palavra digitada -->
+  <rect x="317" y="102" width="166" height="42" rx="10" fill="#1c1c21" stroke="#f5a524" stroke-width="2"/>
+  <text x="333" y="129" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="16" font-weight="600" fill="#f4f4f5">mar</text>
+  <path d="M366 113 V133" stroke="#f5a524" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Sugestões destacadas -->
+  <rect x="317" y="160" width="72" height="8" rx="4" fill="#3f3f46"/>
+  <g fill="#f5a524" fill-opacity="0.14" stroke="#f5a524" stroke-width="1.5">
+    <rect x="317" y="178" width="62" height="26" rx="13"/>
+    <rect x="385" y="178" width="78" height="26" rx="13"/>
+    <rect x="317" y="212" width="88" height="26" rx="13"/>
+    <rect x="411" y="212" width="58" height="26" rx="13"/>
+  </g>
+  <g fill="#f5a524">
+    <rect x="330" y="188" width="36" height="6" rx="3"/>
+    <rect x="398" y="188" width="52" height="6" rx="3"/>
+    <rect x="330" y="222" width="62" height="6" rx="3"/>
+    <rect x="424" y="222" width="32" height="6" rx="3"/>
+  </g>
+
+  <!-- Linhas da letra -->
+  <g fill="#2c2c33">
+    <rect x="317" y="264" width="160" height="8" rx="4"/>
+    <rect x="317" y="286" width="138" height="8" rx="4"/>
+    <rect x="317" y="308" width="166" height="8" rx="4"/>
+    <rect x="317" y="330" width="118" height="8" rx="4"/>
+    <rect x="317" y="352" width="150" height="8" rx="4"/>
+    <rect x="317" y="374" width="94" height="8" rx="4"/>
+  </g>
+  <rect x="317" y="308" width="62" height="8" rx="4" fill="#f5a524" fill-opacity="0.55"/>
+
+  <!-- Seletor de tom -->
+  <rect x="317" y="408" width="166" height="32" rx="16" fill="#1c1c21" stroke="#2a2a31" stroke-width="1.5"/>
+  <rect x="320" y="411" width="54" height="26" rx="13" fill="#2c2c33"/>
+  <rect x="333" y="421" width="28" height="6" rx="3" fill="#d4d4d8"/>
+  <rect x="388" y="421" width="34" height="6" rx="3" fill="#3f3f46"/>
+  <rect x="436" y="421" width="30" height="6" rx="3" fill="#3f3f46"/>
+
+  <text x="24" y="484" font-family="JetBrains Mono, Consolas, monospace" font-size="12" letter-spacing="1" fill="#71717a">PRÉVIA ILUSTRATIVA</text>
+</svg>

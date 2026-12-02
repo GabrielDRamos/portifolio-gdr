@@ -1,24 +1,26 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { PortfolioService } from '../../../core/services/portfolio.service';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { technologyLabel } from '../../../core/data/technologies.data';
+import { ALL_PROJECTS, PortfolioService, ProjectFilter } from '../../../core/services/portfolio.service';
+import { ProjectCardComponent } from '../../../shared/components/project-card/project-card';
 import { RevealDirective } from '../../../shared/directives/reveal';
 import { SectionHeadingComponent } from './section-heading';
 
 @Component({
   selector: 'app-projects-section',
-  imports: [SectionHeadingComponent, RevealDirective],
+  imports: [SectionHeadingComponent, RevealDirective, ProjectCardComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section id="projetos" aria-labelledby="projetos-title" class="border-t border-line py-16 md:py-24">
+    <section id="projetos" tabindex="-1" aria-labelledby="projetos-title" class="border-t border-line py-16 md:py-24">
       <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <app-section-heading
           appReveal
-          index="04"
+          index="01"
           label="Projetos"
           headingId="projetos-title"
           title="O que já coloquei de pé."
         />
 
-        <!-- Filtro com rolagem horizontal no mobile -->
+        <!-- Filtro com rolagem horizontal no mobile; opções derivadas dos projetos publicados -->
         <div
           appReveal
           [revealDelay]="100"
@@ -26,116 +28,81 @@ import { SectionHeadingComponent } from './section-heading';
           aria-label="Filtrar projetos por tecnologia"
           class="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:px-0 lg:justify-end"
         >
-          @for (tag of tags(); track tag) {
+          @for (option of options(); track option.value) {
             <button
               type="button"
-              (click)="selectTag(tag)"
-              [attr.aria-pressed]="selectedTag() === tag"
+              (click)="select(option.value)"
+              [attr.aria-pressed]="selected() === option.value"
               class="min-h-11 shrink-0 rounded-lg border px-4 text-sm font-medium ui-transition ui-press"
               [class]="
-                selectedTag() === tag
+                selected() === option.value
                   ? 'border-accent bg-accent text-canvas'
                   : 'border-line-strong text-ink-soft hover:border-ink-muted hover:bg-surface hover:text-ink'
               "
             >
-              {{ tag }}
+              {{ option.label }}
             </button>
           }
         </div>
       </div>
 
-      <ul class="mt-10 grid grid-cols-1 gap-4 md:mt-12 md:grid-cols-2 lg:grid-cols-3" aria-live="polite">
-        <!-- Keyed by the active filter so every card re-enters (staggered) when the filter changes. -->
-        @for (project of projects(); track selectedTag() + ':' + project.slug; let i = $index) {
-          <li
-            appReveal
-            [revealDelay]="(i % 3) * 80"
-            class="flex flex-col rounded-2xl border border-line bg-surface p-5 ui-transition duration-300 hover:-translate-y-1 hover:border-line-strong sm:p-6"
-          >
-            <div class="flex items-center justify-between gap-3 font-mono text-xs">
-              <span class="text-accent">{{ project.kind }}</span>
-              @if (project.year) {
-                <span class="text-ink-muted">{{ project.year }}</span>
-              }
-            </div>
+      <!-- Resultado do filtro anunciado sem mover o foco -->
+      <p class="sr-only" aria-live="polite">{{ resultMessage() }}</p>
 
-            <h3 class="mt-3 font-display text-xl font-semibold sm:text-[22px]">{{ project.title }}</h3>
-            <p class="mt-3 text-[15px] leading-relaxed text-ink-soft">{{ project.description }}</p>
+      @if (featured().length > 0) {
+        <h3 class="mt-10 font-mono text-[13px] text-ink-muted md:mt-12">Destaques</h3>
+        <ul class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <!-- Keyed by the active filter so every card re-enters (staggered) when the filter changes. -->
+          @for (project of featured(); track selected() + ':' + project.slug; let i = $index) {
+            <li appReveal [revealDelay]="(i % 3) * 80">
+              <app-project-card [project]="project" [highlightTech]="highlight()" />
+            </li>
+          }
+        </ul>
+      }
 
-            <ul class="mt-4 flex flex-col gap-2 text-sm leading-relaxed text-ink-muted">
-              @for (item of project.highlights; track $index) {
-                <li class="flex gap-2.5">
-                  <span class="text-accent" aria-hidden="true">→</span>
-                  <span>{{ item }}</span>
-                </li>
-              }
-            </ul>
+      @if (others().length > 0) {
+        <h3 class="mt-10 font-mono text-[13px] text-ink-muted">Outros projetos</h3>
+        <ul class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          @for (project of others(); track selected() + ':' + project.slug; let i = $index) {
+            <li appReveal [revealDelay]="(i % 3) * 80">
+              <app-project-card [project]="project" [highlightTech]="highlight()" />
+            </li>
+          }
+        </ul>
+      }
 
-            <ul class="mt-5 mb-6 flex flex-wrap gap-2" aria-label="Tecnologias utilizadas">
-              @for (tech of project.stack; track tech) {
-                <li
-                  class="rounded-md bg-surface-2 px-2.5 py-1 font-mono text-xs ui-transition"
-                  [class]="tech === selectedTag() ? 'text-accent' : 'text-ink-soft'"
-                >
-                  {{ tech }}
-                </li>
-              }
-            </ul>
-
-            @if (project.repoUrl || project.liveUrl) {
-              <div class="mt-auto flex flex-wrap gap-x-5 border-t border-line pt-3">
-                @if (project.repoUrl) {
-                  <a
-                    [href]="project.repoUrl"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="group inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-ink ui-transition ui-press hover:text-accent"
-                  >
-                    Código
-                    <span class="sr-only">de {{ project.title }}</span>
-                    <span
-                      class="inline-block ui-transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      aria-hidden="true"
-                      >↗</span
-                    >
-                  </a>
-                }
-                @if (project.liveUrl) {
-                  <a
-                    [href]="project.liveUrl"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="group inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-ink ui-transition ui-press hover:text-accent"
-                  >
-                    Ver online
-                    <span class="sr-only">— {{ project.title }}</span>
-                    <span
-                      class="inline-block ui-transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      aria-hidden="true"
-                      >↗</span
-                    >
-                  </a>
-                }
-              </div>
-            }
-          </li>
-        } @empty {
-          <li appReveal class="col-span-full rounded-2xl border border-line p-6 text-sm text-ink-muted">
-            Nenhum projeto com essa tecnologia ainda.
-          </li>
-        }
-      </ul>
+      @if (featured().length === 0 && others().length === 0) {
+        <p class="mt-10 rounded-2xl border border-line p-6 text-sm text-ink-muted">
+          Nenhum projeto com essa tecnologia ainda.
+        </p>
+      }
     </section>
   `,
 })
 export class ProjectsSectionComponent {
   private readonly portfolio = inject(PortfolioService);
 
-  protected readonly projects = this.portfolio.filteredProjects;
-  protected readonly tags = this.portfolio.projectTags;
-  protected readonly selectedTag = this.portfolio.selectedTag;
+  protected readonly featured = this.portfolio.featuredProjects;
+  protected readonly others = this.portfolio.otherProjects;
+  protected readonly selected = this.portfolio.selectedFilter;
 
-  protected selectTag(tag: string): void {
-    this.portfolio.selectTag(tag);
+  protected readonly options = computed(() => [
+    { value: ALL_PROJECTS as ProjectFilter, label: 'Todos' },
+    ...this.portfolio.filterOptions().map((id) => ({ value: id as ProjectFilter, label: technologyLabel(id) })),
+  ]);
+
+  protected readonly highlight = computed(() => {
+    const filter = this.selected();
+    return filter === ALL_PROJECTS ? null : filter;
+  });
+
+  protected readonly resultMessage = computed(() => {
+    const count = this.portfolio.filteredProjects().length;
+    return `${count} ${count === 1 ? 'projeto exibido' : 'projetos exibidos'}.`;
+  });
+
+  protected select(filter: ProjectFilter): void {
+    this.portfolio.selectFilter(filter);
   }
 }

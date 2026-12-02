@@ -8,7 +8,7 @@ import { SectionHeadingComponent } from './section-heading';
   imports: [SectionHeadingComponent, RevealDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section id="experiencia" aria-labelledby="experiencia-title" class="border-t border-line py-16 md:py-24">
+    <section id="experiencia" tabindex="-1" aria-labelledby="experiencia-title" class="border-t border-line py-16 md:py-24">
       <app-section-heading
         appReveal
         index="02"

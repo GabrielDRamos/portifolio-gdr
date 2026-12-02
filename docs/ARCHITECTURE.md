@@ -2,56 +2,91 @@
 
 ## Visão Geral
 
-Aplicação SPA 100% em **Angular 22** com foco em **Mobile-First**, arquitetura modular e dados tipados localmente em TypeScript (fácil de migrar para CMS ou API no futuro, pois o acesso passa por `PortfolioService`).
+Aplicação **Angular 22** com foco em **Mobile-First** e dados tipados localmente em TypeScript (o acesso passa por `PortfolioService`, o que facilita migrar para CMS ou API no futuro). No build, a página inicial e cada projeto publicado viram HTML estático pré-renderizado (SSG); no navegador, o Angular hidrata esse HTML e a navegação segue como SPA.
 
 ```mermaid
 flowchart LR
-    User["Visitante (Mobile / Desktop)"] --> UI["Features & Shared Components (Angular 22 + Tailwind v4)"]
-    UI --> Svc["PortfolioService (Signals & Computed)"]
-    Svc --> Data["core/data/portfolio.data.ts (Dados Tipados)"]
+    Data["core/data/*.data.ts (dados tipados)"] --> Svc["PortfolioService (Signals e computed)"]
+    Svc --> UI["Features e componentes (Angular 22 + Tailwind v4)"]
+    UI --> Build["ng build: HTML de / e /projetos/:slug"]
+    Build --> SEO["scripts/generate-seo-files.mjs: sitemap.xml e robots.txt"]
+    Build --> Host["Vercel: arquivos estáticos, demais rotas em index.csr.html"]
 ```
 
 ## Estrutura de Pastas
 
 ```text
 portifolio-gdr/
-├── .agents/
-│   └── skills/                 # Skills sob demanda (Angular + Design)
-├── docs/                       # Documentação técnica
+├── .agents/skills/                    # Skills sob demanda (Angular + Design)
+├── docs/
 │   ├── ARCHITECTURE.md
 │   ├── DESIGN_SYSTEM.md
-│   └── TECH_STACK.md
-├── frontend/                   # Aplicação Angular 22 (TypeScript + Tailwind v4)
-│   ├── .postcssrc.json         # Configuração PostCSS para Tailwind v4
-│   └── src/app/
-│       ├── core/
-│       │   ├── models/         # Interfaces TypeScript (Profile, Experience, Project, SkillGroup)
-│       │   ├── data/           # Dados do portfólio em PT-BR (edite aqui seu conteúdo)
-│       │   └── services/       # PortfolioService com estado reativo via Signals
-│       ├── shared/
-│       │   ├── components/     # navbar/, social-icon/, stack-network/ (rede 3D do hero; a cena Three.js fica em stack-network.scene.ts, carregada via import() dinâmico)
-│       │   └── directives/     # reveal.ts (RevealDirective — animação ao entrar na viewport)
-│       └── features/
-│           └── home/
-│               ├── home.ts     # Compõe navbar, seções e footer
-│               └── sections/   # hero, about, experience, education, projects, technologies, contact, section-heading
-├── AGENTS.md                   # Regras globais para agentes
+│   ├── PROJETOS.md                    # Cadastro de projetos, mídias, links e currículo
+│   ├── TECH_STACK.md
+│   └── examples/project.future.example.json   # Modelo de projeto futuro (não importado)
+├── frontend/
+│   ├── public/                        # Servido como está
+│   │   ├── assets/cv/                 # Currículo em PDF
+│   │   ├── assets/project-examples/   # Prévias ilustrativas (SVG)
+│   │   └── og-image.png               # Imagem de compartilhamento (1200 × 630)
+│   ├── scripts/generate-seo-files.mjs # Pós-build: sitemap.xml e robots.txt a partir das páginas geradas
+│   ├── vercel.json                    # Build, saída e reescrita para index.csr.html
+│   └── src/
+│       ├── main.ts / main.server.ts   # Entradas do navegador e do prerender
+│       └── app/
+│           ├── app.config.ts          # Roteador, hidratação (com replay de eventos)
+│           ├── app.config.server.ts   # Configuração do prerender
+│           ├── app.routes.ts          # Rotas: '', 'projetos/:slug', '**'
+│           ├── app.routes.server.ts   # O que é pré-renderizado (início e projetos publicados)
+│           ├── core/
+│           │   ├── config/site.config.ts   # SITE_URL de produção e SEO padrão
+│           │   ├── models/                 # Interfaces (Profile, PortfolioProject, Experience...)
+│           │   ├── data/                   # portfolio.data.ts, projects.data.ts, technologies.data.ts
+│           │   └── services/               # PortfolioService, SeoService
+│           ├── shared/
+│           │   ├── components/        # navbar, site-footer, project-card, project-media, social-icon, stack-network (rede 3D)
+│           │   └── directives/        # reveal.ts (RevealDirective)
+│           └── features/
+│               ├── home/              # home.ts + sections/ (hero, projects, experience, about, education, technologies, contact)
+│               ├── project-detail/    # /projetos/:slug
+│               └── not-found/         # Rotas e slugs inexistentes
+├── AGENTS.md
 └── README.md
 ```
 
+## Rotas
+
+| Rota | Componente | Renderização |
+| --- | --- | --- |
+| `/` | `HomeComponent` | Pré-renderizada |
+| `/projetos/:slug` | `ProjectDetailComponent` | Pré-renderizada para cada projeto publicado; slug desconhecido ou rascunho mostra o bloco de não encontrado (`noindex`) |
+| `**` | `NotFoundComponent` | Só no navegador (`index.csr.html`), `noindex` |
+
+O roteador usa `withComponentInputBinding` (o `:slug` chega como input), rolagem por âncora com deslocamento da altura do cabeçalho, restauração da posição ao voltar e View Transitions entre páginas (ignoradas em saltos para âncoras da mesma página).
+
 ## Modelo de Dados (`core/models/portfolio.model.ts`)
 
-- **`Profile`**: `fullName`, `brand`, `brandSuffix`, `role`, `intro`, `coreStack` (`CoreTech[]`: `layer`, `name`, `language` — hubs grandes da rede 3D do hero), `supportingStack` (`string[]` — tecnologias menos usadas, hubs menores), `aboutTitle`, `bio`, `facts` (`label`, `value`), `availability`, `contactMessage`, `email`, `socials` (`label`, `url`, `icon`)
-- **`Project`**: `slug`, `title`, `kind` (`Fullstack` | `Web` | `API` | `Mobile`), `year?`, `description`, `highlights`, `stack`, `repoUrl?`, `liveUrl?` — filtrado por tecnologia via `PortfolioService.filteredProjects`; os botões do filtro (`projectTags`) usam só a tecnologia principal de cada projeto (primeiro item de `stack`)
-- **`SkillGroup`**: `category` (`frontend` | `backend` | `mobile` | `tools`), `label`, `title`, `items`
-- **`Experience`**: `id`, `role`, `company`, `period`, `location`, `current`, `highlights`, `stack`
-- **`Education`**: `id`, `level` (ex.: Pós-graduação), `title`, `institution`, `status` (ex.: Concluída), `highlights`, `tags` — seção própria "Formação", separada das experiências
+- **`Profile`**: `fullName`, `brand`, `brandSuffix`, `role`, `specialty`, `intro`, `introHighlights`, `coreStack` (`CoreTech`: `layer`, `name`, `language`; hubs da rede 3D do hero), `aboutTitle`, `bio`, `facts`, `contactMessage`, `email`, `socials`, `resume` (`url` ou `null`, `downloadName`).
+- **`PortfolioProject`**: `id`, `slug`, `title`, `year?`, `category`, `publication` (`draft` | `published`), `stage?`, `featured`, `order`, `summary`, `technologies`, `primaryTechnologies`, `media` (`ProjectImage` | `ProjectVideo`, com `origin` `real` ou `illustrative`), `links` (`repository` | `live` | `example`), `caseStudy?`. Campos e regras em [PROJETOS.md](PROJETOS.md).
+- **`SkillGroup`**: `category` (`frontend` | `backend` | `mobile` | `tools`), `label`, `title`, `items`.
+- **`Experience`**: `id`, `role`, `company`, `period`, `location`, `current`, `highlights`, `stack`.
+- **`Education`**: `id`, `level`, `title`, `institution`, `status`, `highlights`, `tags`.
+
+`PortfolioService.projects` contém só os projetos publicados, em ordem. Dele derivam os cards, as opções de filtro (tecnologias principais dos publicados), o detalhe por slug e os parâmetros do prerender. Rascunhos nunca chegam a essas listas, mas fazem parte do JavaScript enviado ao navegador.
 
 ## Seções e Âncoras
 
-Página única com navegação por âncoras, nesta ordem: `#inicio` → `#sobre` → `#experiencia` → `#formacao` → `#projetos` → `#tecnologias` → `#contato`.
+Ordem da página inicial: `#inicio` → `#projetos` → `#experiencia` → `#sobre` → `#formacao` → `#tecnologias` → `#contato`.
+
+## Renderização, SEO e hospedagem
+
+- `angular.json`: `outputMode: "static"` com `server: src/main.server.ts`. Não há servidor em produção: o prerender só roda no build.
+- `SeoService` define título, descrição, canonical, Open Graph e Twitter a partir de `SITE_URL` (`core/config/site.config.ts`); como roda no prerender, as tags já saem no HTML.
+- APIs do navegador (observadores, `matchMedia`, WebGL, `requestAnimationFrame`, área de transferência) só rodam em `afterNextRender` ou em resposta a eventos, nunca durante o prerender.
+- `npm run build` executa `ng build` e depois `scripts/generate-seo-files.mjs`, que gera `sitemap.xml` com o canonical de cada página indexável gerada e `robots.txt`.
+- `vercel.json`: arquivos existentes (inclusive `projetos/<slug>/index.html`) são servidos primeiro; qualquer outro caminho é reescrito para `index.csr.html`, que renderiza a página de não encontrado no navegador.
 
 ## Abordagem Mobile-First
 
-- Layout base pensado para viewports de **360px a 430px** (1 coluna, navegação compacta com menu mobile deslizável, botões com área de toque mínima de `44px`).
-- Adaptação progressiva via breakpoints Tailwind (`sm:`, `md:`, `lg:`) para tablets e desktops (`max-w-6xl` centralizado).
+- Layout base pensado para viewports de **360px a 430px** (1 coluna, menu móvel, alvos de toque de no mínimo `44px`).
+- Adaptação progressiva via breakpoints Tailwind (`sm:`, `md:`, `lg:`) para tablets e desktops (`max-w-6xl` centralizado; detalhe de projeto em `max-w-4xl`).
