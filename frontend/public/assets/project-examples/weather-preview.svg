@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img">
+  <!-- Prévia ilustrativa: consulta de clima conceitual, não é uma captura de tela. -->
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="35%" r="65%">
+      <stop offset="0" stop-color="#1c1c21"/>
+      <stop offset="1" stop-color="#0f0f12"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#glow)"/>
+
+  <!-- Janela -->
+  <rect x="40" y="36" width="720" height="424" rx="14" fill="#0d0d10" stroke="#2a2a31" stroke-width="2"/>
+  <path d="M40 80 H760" stroke="#2a2a31" stroke-width="2"/>
+  <g fill="#3f3f46">
+    <circle cx="66" cy="58" r="6"/>
+    <circle cx="86" cy="58" r="6"/>
+    <circle cx="106" cy="58" r="6"/>
+  </g>
+  <rect x="140" y="48" width="300" height="20" rx="10" fill="#1c1c21"/>
+
+  <!-- Busca de cidade -->
+  <rect x="200" y="104" width="330" height="44" rx="22" fill="#1c1c21" stroke="#2a2a31" stroke-width="1.5"/>
+  <circle cx="226" cy="124" r="8" fill="none" stroke="#a1a1aa" stroke-width="2"/>
+  <path d="M232 130 L238 136" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round"/>
+  <rect x="250" y="122" width="150" height="8" rx="4" fill="#3f3f46"/>
+  <rect x="542" y="104" width="58" height="44" rx="22" fill="#f5a524"/>
+  <path d="M561 126 H581 M574 119 L581 126 L574 133" stroke="#0b0b0d" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Cartão do clima -->
+  <rect x="200" y="172" width="400" height="248" rx="16" fill="#17171b" stroke="#2a2a31" stroke-width="1.5"/>
+  <circle cx="290" cy="248" r="34" fill="#f5a524"/>
+  <path d="M262 300 C238 300 236 268 260 266 C262 246 292 240 302 258 C324 250 340 270 330 286 C346 290 344 300 330 300 Z" fill="#d4d4d8"/>
+  <rect x="386" y="222" width="160" height="16" rx="8" fill="#f4f4f5"/>
+  <rect x="386" y="250" width="110" height="10" rx="5" fill="#a1a1aa"/>
+  <rect x="386" y="270" width="136" height="8" rx="4" fill="#3f3f46"/>
+
+  <path d="M224 336 H576" stroke="#24242a" stroke-width="1.5"/>
+  <!-- Umidade, vento, sensação -->
+  <path d="M262 356 C270 368 274 374 274 380 A12 12 0 0 1 250 380 C250 374 254 368 262 356 Z" fill="none" stroke="#a1a1aa" stroke-width="2"/>
+  <rect x="240" y="396" width="44" height="7" rx="3.5" fill="#3f3f46"/>
+  <path d="M384 362 H412 C420 362 420 352 412 352 M384 372 H422 C432 372 432 384 422 384 M384 382 H402" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round"/>
+  <rect x="380" y="396" width="44" height="7" rx="3.5" fill="#3f3f46"/>
+  <path d="M538 356 V376 A8 8 0 1 0 546 376 V356 A4 4 0 0 0 538 356 Z" fill="none" stroke="#a1a1aa" stroke-width="2"/>
+  <rect x="520" y="396" width="44" height="7" rx="3.5" fill="#3f3f46"/>
+
+  <text x="24" y="486" font-family="JetBrains Mono, Consolas, monospace" font-size="12" letter-spacing="1" fill="#71717a">PRÉVIA ILUSTRATIVA</text>
+</svg>

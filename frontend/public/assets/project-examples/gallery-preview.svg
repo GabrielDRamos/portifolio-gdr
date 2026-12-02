@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img">
+  <!-- Prévia ilustrativa: galeria conceitual, não é uma captura de tela. -->
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="35%" r="65%">
+      <stop offset="0" stop-color="#1c1c21"/>
+      <stop offset="1" stop-color="#0f0f12"/>
+    </radialGradient>
+    <g id="tile">
+      <rect width="148" height="108" rx="10" fill="#1c1c21" stroke="#2a2a31" stroke-width="1.5"/>
+      <circle cx="108" cy="32" r="11" fill="#3f3f46"/>
+      <path d="M14 94 L56 48 L84 76 L102 58 L134 94 Z" fill="#2c2c33"/>
+    </g>
+  </defs>
+  <rect width="800" height="500" fill="url(#glow)"/>
+
+  <!-- Janela -->
+  <rect x="40" y="36" width="720" height="424" rx="14" fill="#0d0d10" stroke="#2a2a31" stroke-width="2"/>
+  <path d="M40 80 H760" stroke="#2a2a31" stroke-width="2"/>
+  <g fill="#3f3f46">
+    <circle cx="66" cy="58" r="6"/>
+    <circle cx="86" cy="58" r="6"/>
+    <circle cx="106" cy="58" r="6"/>
+  </g>
+  <rect x="140" y="48" width="300" height="20" rx="10" fill="#1c1c21"/>
+
+  <!-- Cabeçalho com envio de imagem -->
+  <rect x="68" y="104" width="150" height="14" rx="7" fill="#f4f4f5"/>
+  <rect x="68" y="126" width="210" height="8" rx="4" fill="#3f3f46"/>
+  <rect x="588" y="100" width="144" height="38" rx="9" fill="#f5a524"/>
+  <path d="M612 126 V112 M606 118 L612 112 L618 118 M604 130 H620" stroke="#0b0b0d" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="632" y="124" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="600" fill="#0b0b0d">Enviar</text>
+
+  <!-- Grade de imagens -->
+  <use href="#tile" x="68" y="160"/>
+  <use href="#tile" x="234" y="160"/>
+  <use href="#tile" x="400" y="160"/>
+  <use href="#tile" x="566" y="160"/>
+  <use href="#tile" x="68" y="290"/>
+  <use href="#tile" x="234" y="290"/>
+  <use href="#tile" x="400" y="290"/>
+  <rect x="566" y="290" width="148" height="108" rx="10" fill="#f5a524" fill-opacity="0.08" stroke="#f5a524" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <path d="M640 330 V358 M626 344 H654" stroke="#f5a524" stroke-width="2.4" stroke-linecap="round"/>
+
+  <text x="24" y="486" font-family="JetBrains Mono, Consolas, monospace" font-size="12" letter-spacing="1" fill="#71717a">PRÉVIA ILUSTRATIVA</text>
+</svg>

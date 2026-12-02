@@ -6,7 +6,11 @@ export const routes: Routes = [
     loadComponent: () => import('./features/home/home').then((m) => m.HomeComponent),
   },
   {
+    path: 'projetos/:slug',
+    loadComponent: () => import('./features/project-detail/project-detail').then((m) => m.ProjectDetailComponent),
+  },
+  {
     path: '**',
-    redirectTo: '',
+    loadComponent: () => import('./features/not-found/not-found').then((m) => m.NotFoundComponent),
   },
 ];

@@ -1,3 +1,5 @@
+import type { TechnologyId } from '../data/technologies.data';
+
 export type SocialIcon = 'github' | 'linkedin';
 
 export interface SocialLink {
@@ -6,16 +8,15 @@ export interface SocialLink {
   icon: SocialIcon;
 }
 
-/** One layer of the main stack (e.g. Angular / Spring Boot / PostgreSQL); shown as a large hub in the hero network. */
-export interface CoreTech {
-  layer: string;
-  name: string;
-  language: string;
-}
-
 export interface ProfileFact {
   label: string;
   value: string;
+}
+
+/** Résumé PDF served from `public/`. With `url: null` every download action is hidden. */
+export interface ResumeConfig {
+  url: string | null;
+  downloadName: string;
 }
 
 export interface Profile {
@@ -23,36 +24,101 @@ export interface Profile {
   brand: string;
   brandSuffix: string;
   role: string;
-  /** Hero intro; technology names listed in `coreStack` are highlighted when rendered. */
+  /** Short specialty line under the role (hero). */
+  specialty: string;
+  /** Hero description; terms listed in `introHighlights` are emphasized when rendered. */
   intro: string;
-  coreStack: CoreTech[];
-  /** Less-used technologies, shown as smaller hubs in the hero network. */
-  supportingStack: string[];
+  introHighlights: string[];
   aboutTitle: string;
   bio: string[];
   facts: ProfileFact[];
-  availability: string;
   contactMessage: string;
   email: string;
   socials: SocialLink[];
+  resume: ResumeConfig;
 }
 
-export type ProjectKind = 'Fullstack' | 'Web' | 'API' | 'Mobile';
+// ---------------------------------------------------------------------------
+// Projects
+// ---------------------------------------------------------------------------
 
-export interface Project {
+/** `draft` never reaches cards, filters, detail pages or prerendered routes. It is NOT a privacy guard. */
+export type Publication = 'draft' | 'published';
+/** Only set when the project's maturity is actually known. */
+export type ProjectStage = 'in-progress' | 'completed' | 'maintained';
+/** `illustrative` media must be labeled as such next to the media itself. */
+export type MediaOrigin = 'real' | 'illustrative';
+export type ProjectCategory = 'web' | 'mobile' | 'fullstack';
+
+interface MediaBase {
+  id: string;
+  origin: MediaOrigin;
+  caption: string;
+}
+
+export interface ProjectImage extends MediaBase {
+  kind: 'image';
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+export interface ProjectVideo extends MediaBase {
+  kind: 'video';
+  src: string;
+  poster: string;
+  title: string;
+  /** Text description of what the video shows (also serves users who cannot play it). */
+  transcript: string;
+  mimeType: 'video/webm' | 'video/mp4';
+}
+
+export type ProjectMedia = ProjectImage | ProjectVideo;
+
+export interface ProjectLink {
+  /** `example` points to a demo implemented in this site (internal route), never to a fake URL. */
+  kind: 'repository' | 'live' | 'example';
+  label: string;
+  /** External URL, or an internal path starting with `/` (may include `#fragment`). */
+  href: string;
+}
+
+/** Every field is optional: missing blocks are simply not rendered. */
+export interface CaseStudy {
+  problem?: string;
+  contribution?: string;
+  solution?: string;
+  decisions?: string[];
+  challenges?: string[];
+  outcome?: string;
+}
+
+export interface PortfolioProject {
+  id: string;
+  /** Unique and stable: it is the detail page URL (`/projetos/:slug`). */
   slug: string;
   title: string;
-  kind: ProjectKind;
-  /** Optional: hidden on the card when unknown. */
-  year?: string;
-  description: string;
-  highlights: string[];
-  stack: string[];
-  repoUrl?: string;
-  liveUrl?: string;
+  year?: number;
+  category: ProjectCategory;
+  publication: Publication;
+  stage?: ProjectStage;
+  featured: boolean;
+  order: number;
+  summary: string;
+  technologies: TechnologyId[];
+  /** Subset of `technologies` used by the project filter. */
+  primaryTechnologies: TechnologyId[];
+  media: ProjectMedia[];
+  links: ProjectLink[];
+  caseStudy?: CaseStudy;
 }
 
-export type SkillCategory ='frontend' | 'backend' | 'mobile' | 'tools';
+// ---------------------------------------------------------------------------
+// Other sections
+// ---------------------------------------------------------------------------
+
+export type SkillCategory = 'frontend' | 'backend' | 'mobile' | 'tools';
 
 export interface SkillGroup {
   category: SkillCategory;

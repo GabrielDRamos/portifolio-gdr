@@ -2,7 +2,7 @@
 
 # portifolio-gdr
 
-Portfólio pessoal desenvolvido 100% em **Angular 22+** (TypeScript + Tailwind CSS v4, Node.js 26+) com foco em **Mobile-First**.
+Portfólio pessoal desenvolvido 100% em **Angular 22+** (TypeScript + Tailwind CSS v4, Node.js 26+) com foco em **Mobile-First**. A página inicial e cada projeto publicado são pré-renderizados no build; a demonstração de arquitetura usa Three.js sob demanda.
 
 ## Como Rodar Localmente
 
@@ -14,9 +14,11 @@ npm start
 
 Acesse `http://localhost:4200`.
 
+Para adicionar um projeto, trocar mídias e links ou atualizar o currículo, siga [docs/PROJETOS.md](docs/PROJETOS.md).
+
 ## Deploy na Vercel
 
-O build, a pasta de saída e o fallback de rotas já estão em [`frontend/vercel.json`](frontend/vercel.json), e a versão do Node em `engines` no `package.json`.
+O build (com prerender, sitemap e robots.txt), a pasta de saída e o fallback de rotas já estão em [`frontend/vercel.json`](frontend/vercel.json), e a versão do Node em `engines` no `package.json`.
 
 1. Envie o repositório para o GitHub.
 2. Na Vercel: **Add New → Project** → importe o repositório.
@@ -33,6 +35,7 @@ Alternativa pela linha de comando (dentro de `frontend/`): `npx vercel` para pr�
 - [docs/TECH_STACK.md](docs/TECH_STACK.md) — Stack tecnológica, versões alvo e comandos principais.
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — Arquitetura do projeto, estrutura de pastas e modelo de dados.
 - [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) — Diretrizes visuais, paleta, tipografia e abordagem Mobile-First.
+- [docs/PROJETOS.md](docs/PROJETOS.md) — Cadastro de projetos, mídias, links e currículo.
 
 ## Skills do Workspace
 
