@@ -29,7 +29,7 @@ portifolio-gdr/
 │       │   ├── data/           # Dados do portfólio em PT-BR (edite aqui seu conteúdo)
 │       │   └── services/       # PortfolioService com estado reativo via Signals
 │       ├── shared/
-│       │   ├── components/     # navbar/, social-icon/
+│       │   ├── components/     # navbar/, social-icon/, stack-network/ (rede 3D do hero; a cena Three.js fica em stack-network.scene.ts, carregada via import() dinâmico)
 │       │   └── directives/     # reveal.ts (RevealDirective — animação ao entrar na viewport)
 │       └── features/
 │           └── home/

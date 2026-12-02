@@ -9,6 +9,7 @@ Este documento define as tecnologias, versões alvo e ferramentas escolhidas par
 | **Framework** | Angular | 22.x (`22.3+`) | SPA com TypeScript, Standalone Components, Signals e roteamento lazy |
 | **Linguagem** | TypeScript | 5.8+ (nativo do Angular 22) | Tipagem estrita (`strict: true`) |
 | **Estilização** | Tailwind CSS | 4.x (`@tailwindcss/postcss`) | Design system utilitário com abordagem Mobile-First |
+| **3D** | Three.js (`three`) | 0.187.x | Rede 3D da stack no hero, carregada sob demanda via `import()` (chunk lazy, fora do bundle inicial) |
 | **Runtime Local** | Node.js / npm | Node 26+ / npm 11+ | Execução do Angular CLI e build |
 | **Dados** | TypeScript Data Modules | Local (`core/data/`) | Conteúdo estruturado e tipado, zero dependência de servidor externo |
 

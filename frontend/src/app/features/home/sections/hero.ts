@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { PortfolioService } from '../../../core/services/portfolio.service';
 import { SocialIconComponent } from '../../../shared/components/social-icon/social-icon';
+import { StackNetworkComponent } from '../../../shared/components/stack-network/stack-network';
 import { RevealDirective } from '../../../shared/directives/reveal';
 
 interface IntroSegment {
@@ -10,14 +11,23 @@ interface IntroSegment {
 
 @Component({
   selector: 'app-hero-section',
-  imports: [SocialIconComponent, RevealDirective],
+  imports: [SocialIconComponent, RevealDirective, StackNetworkComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section
       id="inicio"
       aria-labelledby="hero-title"
-      class="flex flex-col gap-12 pt-14 pb-16 sm:pt-20 md:pb-24 lg:flex-row lg:items-center lg:gap-14 lg:pt-28"
+      class="relative isolate flex flex-col gap-12 pt-14 pb-16 sm:pt-20 md:pb-24 lg:flex-row lg:items-center lg:gap-14 lg:pt-28"
     >
+      <!-- Rede 3D da stack (Three.js), decorativa e carregada sob demanda -->
+      <div
+        class="pointer-events-none absolute -inset-x-5 top-0 -z-10 h-[34rem] opacity-50 [mask-image:radial-gradient(ellipse_at_50%_38%,black_20%,transparent_68%)] sm:-inset-x-8 lg:inset-y-0 lg:h-auto lg:opacity-100 lg:[mask-image:radial-gradient(ellipse_60%_75%_at_72%_50%,black_45%,transparent_100%)]"
+      >
+        @defer (on idle) {
+          <app-stack-network [labels]="networkLabels()" />
+        }
+      </div>
+
       <div class="min-w-0 flex-[1.6]">
         <p
           appReveal
@@ -80,7 +90,7 @@ interface IntroSegment {
       <div
         appReveal
         [revealDelay]="260"
-        class="min-w-0 flex-1 overflow-hidden rounded-2xl border border-line bg-surface ui-transition duration-300 hover:border-line-strong"
+        class="min-w-0 flex-1 overflow-hidden rounded-2xl border border-line bg-surface/75 backdrop-blur-[3px] ui-transition duration-300 hover:border-line-strong"
       >
         <div class="flex items-center justify-between border-b border-line px-5 py-3.5 font-mono text-[13px] text-ink-muted">
           <span>stack.yml</span>
@@ -109,6 +119,9 @@ interface IntroSegment {
 })
 export class HeroSectionComponent {
   protected readonly profile = inject(PortfolioService).profile;
+
+  /** Hubs of the 3D network: the core stack technologies. */
+  protected readonly networkLabels = computed(() => this.profile().coreStack.map((tech) => tech.name));
 
   /** Splits the intro so each core technology name can be emphasized. */
   protected readonly introSegments = computed<IntroSegment[]>(() => {

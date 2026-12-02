@@ -9,7 +9,7 @@ Referência visual: canvas de design no Claude — [Portfólio GDR — Redesign]
 - **Entender em segundos**: nome, cargo (**Desenvolvedor Fullstack**) e stack principal (**Angular · Spring Boot · React Native · OracleDB**) visíveis acima da dobra, sem precisar rolar.
 - **Escaneável**: seções numeradas, títulos curtos, listas com marcador `→` e tags de tecnologia em cada experiência.
 - **Contato sempre a um toque**: CTA de e-mail no hero, botão "Contato" fixo na navbar e bloco de contato ao final.
-- **Leve e rápido**: movimento sutil e com propósito (ver [Movimento](#movimento)), sem imagens pesadas ou efeitos de gradiente; site estático com Lighthouse alto.
+- **Leve e rápido**: movimento sutil e com propósito (ver [Movimento](#movimento)), sem imagens pesadas; o único elemento 3D (hero) é carregado sob demanda, fora do bundle inicial; site estático com Lighthouse alto.
 - **Conteúdo real**: nada de números inventados — placeholders entre colchetes (`[Empresa]`) até serem preenchidos.
 
 ## Direção Visual
@@ -65,7 +65,7 @@ A ordem segue o fluxo de leitura de um recrutador: quem é → contexto → onde
 
 ## Movimento
 
-Animações só com CSS (`transform`/`opacity`, propriedades explícitas — nunca `transition: all`), sem bibliotecas.
+Animações de interface só com CSS (`transform`/`opacity`, propriedades explícitas — nunca `transition: all`). A única exceção é a rede 3D do hero (Three.js), descrita abaixo.
 
 | Token / utilitário | Valor | Uso |
 | --- | --- | --- |
@@ -77,6 +77,7 @@ Animações só com CSS (`transform`/`opacity`, propriedades explícitas — nun
 
 - **Rolagem**: `scroll-behavior: smooth`, barra de progresso de leitura na navbar (scroll-driven animation, só onde há suporte) e link ativo da seção atual (scroll-spy).
 - **Hero**: entrada escalonada no carregamento; indicador "online" com pulso suave.
+- **Rede 3D da stack (hero)**: esfera de nós conectados (`StackNetworkComponent`, Three.js) que gira devagar e acompanha o mouse; os nós em âmbar são as tecnologias da stack principal (rótulos só em telas largas) e pulsos de luz percorrem as conexões como requisições. Fica atrás do conteúdo com máscara radial (à direita no desktop, de fundo e com 50% de opacidade no mobile), entra com fade após `@defer (on idle)` e usa as cores dos tokens. Pausa fora da tela ou com a aba oculta; com `prefers-reduced-motion` mostra um quadro estático; sem WebGL, simplesmente não aparece.
 - **Projetos**: ao trocar o filtro, os cartões reentram escalonados.
 - **Menu mobile**: `animate.enter` / `animate.leave` do Angular com classes `menu-enter`, `menu-leave`, `menu-item-enter` e `icon-swap`.
 - **Hover**: cartões sobem 4px e reforçam a borda; setas `↗`/`→` deslocam levemente. Em telas touch o hover não dispara (Tailwind v4 usa `@media (hover: hover)`).
